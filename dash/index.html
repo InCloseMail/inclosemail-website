@@ -55,6 +55,8 @@
     td.partial { color: var(--muted); font-style: italic; }
     .panel .tablewrap { margin-top: 8px; }
     #error { color: #c42b1c; }
+    td.long { white-space: normal; overflow-wrap: anywhere; max-width: 360px; min-width: 140px; }
+    a { color: var(--accent); }
     details summary { cursor: pointer; }
     details ul { color: var(--muted); font-size: 0.88rem; max-width: 75ch; }
   </style>
@@ -131,6 +133,51 @@
       </div>
     </section>
 
+    <section id="sources">
+      <h2>Where downloads come from</h2>
+      <p class="muted">Download clicks on inclosemail.com in the last 30 days, from 2026-11-28 on. “Direct or hidden” means the browser named no other site: a typed address, a bookmark, an app, or a site that hides it.</p>
+      <div class="panel">
+        <h2>Top referrers</h2>
+        <p class="muted">The outside site the visit started from.</p>
+        <div class="tablewrap">
+          <table aria-label="Top referrers">
+            <thead><tr><th>From</th><th class="num">Clicks</th><th>Download link on</th><th>Referring pages</th></tr></thead>
+            <tbody id="f-referrers"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Campaigns</h2>
+        <p class="muted">Visits that arrived on a link with utm_source, utm_medium or utm_campaign.</p>
+        <div class="tablewrap">
+          <table aria-label="Campaigns">
+            <thead><tr><th>Source / medium / campaign</th><th class="num">Clicks</th><th>Download link on</th><th>Referring pages</th></tr></thead>
+            <tbody id="f-campaigns"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Landing pages</h2>
+        <p class="muted">The first inclosemail.com page of the visit.</p>
+        <div class="tablewrap">
+          <table aria-label="Landing pages">
+            <thead><tr><th>Landed on</th><th class="num">Clicks</th><th>Download link on</th><th>Referring pages</th></tr></thead>
+            <tbody id="f-landings"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Recent clicks</h2>
+        <p class="muted">The newest 100, times in Central.</p>
+        <div class="tablewrap">
+          <table aria-label="Recent clicks">
+            <thead><tr><th>When</th><th>Download link on</th><th>From</th><th>Landed on</th><th>Campaign</th></tr></thead>
+            <tbody id="f-recent"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="downloads">
       <h2>Downloads from GitHub</h2>
       <div class="tiles">
@@ -157,6 +204,7 @@
         <li>Installs come from the app's anonymous daily report (from 26.11.1002 on): one per Windows user on a PC, your own test copies included. Older versions don't report.</li>
         <li>"New installs" are installs whose first report was their first ever launch. Until the app release after 26.11.1002, an older install that updated is counted as new too.</li>
         <li>Website downloads count each person once a day: a one-way scramble of their IP address and browser with a secret that changes daily, so people can't be told apart across days and no IP address is kept. They start on 2026-11-10.</li>
+        <li>“Where downloads come from” has one record per click (not per person), kept 90 days, with nothing that says who clicked. The values come from the visitor's browser, so anyone can make them up.</li>
         <li>Downloads are GitHub's counts for each release's InCloseMail.msi: the website's Download button, the app's updater and your own installs. They can't tell people apart.</li>
         <li>Retention counts from each install's first report. "Back in their second week" is installs that reported again 7 to 13 days after it; "a month later", 28 to 34 days after. Only installs first seen long enough ago are counted. Installs that updated from a version without reports (before 26.11.1002) count from the day they first reported.</li>
         <li>An install reports once a day, when it starts, so "up to date" and the "On it" columns use the version each install ran when it first started that day (or last restarted). "On it" means this release or a newer one, as the share of installs that reported that day. Columns are empty until that day has ended, and for days before reports began.</li>
@@ -256,6 +304,66 @@
       return releases;
     }
 
+    // Where download clicks came from. The values are whatever a browser sent, so they're only ever set as text, and
+    // only http(s) addresses become links.
+    const link = (href, text) => {
+      const a = document.createElement('a');
+      a.href = href; a.textContent = text; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      return a;
+    };
+    const sitePage = (p) => (p ? link('https://inclosemail.com' + p, p) : '—');
+    const refPage = (u) => (/^https?:\/\//.test(u) ? link(u, u.replace(/^https?:\/\/(www\.)?/, '')) : 'Direct or hidden');
+    const refHost = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+    const campaign = (c) => [c.utm_source, c.utm_medium, c.utm_campaign].filter(Boolean).join(' / ');
+    const central = (t) => new Date(t).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    // A row of [value, class?] cells: a value is text, a link, or a list of [text or link, count].
+    const sourceRow = (cells) => {
+      const tr = document.createElement('tr');
+      for (const [v, cls] of cells) {
+        const td = document.createElement('td');
+        if (cls) td.className = cls;
+        if (Array.isArray(v)) {
+          v.forEach(([what, n], i) => td.append(i ? ', ' : '', what, ` (${fmt.format(n)})`));
+          if (!v.length) td.textContent = '—';
+        } else td.append(v);
+        tr.appendChild(td);
+      }
+      return tr;
+    };
+    const fill = (id, rows, columns) => {
+      const empty = () => { const tr = sourceRow([['Nothing yet.']]); tr.firstChild.colSpan = columns; return tr; };
+      document.getElementById(id).replaceChildren(...(rows.length ? rows.map(sourceRow) : [empty()]));
+    };
+    // The most frequent of some values, as [value, count].
+    const most = (values, n) => {
+      const counts = new Map();
+      for (const v of values) if (v) counts.set(v, (counts.get(v) || 0) + 1);
+      return [...counts].sort((a, b) => b[1] - a[1]).slice(0, n);
+    };
+    function drawSources(clicks) {
+      const grouped = (id, keyOf, show) => {
+        const groups = new Map();
+        for (const c of clicks) {
+          const key = keyOf(c);
+          if (!key) continue;
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(c);
+        }
+        fill(id, [...groups].sort((a, b) => b[1].length - a[1].length).slice(0, 40).map(([key, list]) => [
+          [show(key), 'long'],
+          [fmt.format(list.length), 'num'],
+          [most(list.map((c) => c.page), 5).map(([p, n]) => [sitePage(p), n]), 'long'],
+          [most(list.map((c) => c.ref), 3).map(([u, n]) => [refPage(u), n]), 'long'],
+        ]), 4);
+      };
+      grouped('f-referrers', (c) => refHost(c.ref) || 'Direct or hidden', (k) => k);
+      grouped('f-campaigns', campaign, (k) => k);
+      grouped('f-landings', (c) => c.landing, sitePage);
+      fill('f-recent', clicks.slice(0, 100).map((c) => [
+        [central(c.at)], [sitePage(c.page), 'long'], [refPage(c.ref), 'long'], [sitePage(c.landing), 'long'], [campaign(c) || '—', 'long'],
+      ]), 5);
+    }
+
     let data;
     function draw() {
       if (!data) return;
@@ -281,6 +389,8 @@
       bars(document.getElementById('c-site'), site.map((r) => ({
         label: day(r.day), value: r.people, tip: `${day(r.day)}: ${fmt.format(r.people)} people, ${fmt.format(r.clicks)} clicks`,
       })));
+
+      drawSources(data.clicks || []);
 
       const rel = [...data.releases].sort((a, b) => a.published.localeCompare(b.published));
       const total = rel.reduce((s, r) => s + r.downloads, 0);
