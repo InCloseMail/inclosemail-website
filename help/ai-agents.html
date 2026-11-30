@@ -129,6 +129,15 @@
     <p>If you&rsquo;d rather do it yourself, run this once in a terminal (your path may differ):</p>
     <pre><code>codex mcp add inclosemail -- "C:\Users\you\AppData\Local\InCloseMail\AgentBridge\InCloseMail.AgentBridge.exe" --mcp</code></pre>
 
+    <h3 id="grok">Grok: one click</h3>
+    <p>Grok connects through <strong>Grok Build</strong>, xAI&rsquo;s own agent for the terminal. To install it, run <code>irm https://x.ai/cli/install.ps1 | iex</code> in PowerShell. It works with a pay-as-you-go API key from <a href="https://console.x.ai">console.x.ai</a> (set <code>XAI_API_KEY</code>) as well as with a Grok sign-in, so you don&rsquo;t need SuperGrok or X Premium.</p>
+    <ol>
+      <li>Under <strong>Connect Grok</strong>, InCloseMail shows a short message, already filled in for your PC.</li>
+      <li>Click <strong>Copy Message</strong> below it, paste it into Grok Build and send it. Grok sets up the connection and checks it with <code>grok mcp doctor inclosemail</code>. It changes Grok&rsquo;s settings, so Grok may ask you to approve the command.</li>
+      <li>Start a new session in Grok and ask it about your mail. Typing <code>/mcps</code> there lists InCloseMail&rsquo;s tools.</li>
+    </ol>
+    <p>Grok Build on your PC is a session of its own: it doesn&rsquo;t share memory or history with the Grok app, grok.com, X or Grok Bot. Grok Bot and Grok&rsquo;s apps run on xAI&rsquo;s computers, so they can&rsquo;t reach InCloseMail on your PC. If you&rsquo;d rather do it yourself, run this once in a terminal (your path may differ):</p>
+    <pre><code>grok mcp add inclosemail -- "C:\Users\you\AppData\Local\InCloseMail\AgentBridge\InCloseMail.AgentBridge.exe" --mcp</code></pre>
     <h3 id="claude-desktop">Claude Desktop</h3>
     <ol>
       <li>Click <strong>Copy Setup for Claude Desktop</strong> in InCloseMail. It puts the settings on the clipboard.</li>
@@ -311,6 +320,7 @@
       <li><strong>InCloseMail doesn&rsquo;t show in Claude Desktop:</strong> check the config file is valid JSON (one <code>mcpServers</code> section, commas between entries), then restart Claude Desktop completely (from the tray icon too).</li>
       <li><strong>Claude Code doesn&rsquo;t see InCloseMail:</strong> start a new Claude Code session after connecting (a session that was already open doesn&rsquo;t pick it up). Running <code>claude mcp get inclosemail</code> in a terminal shows whether it&rsquo;s set up and connected; if not, click <strong>Connect Claude Code</strong> again and send the message once more.</li>
       <li><strong>Codex doesn&rsquo;t see InCloseMail:</strong> start a new Codex session after connecting, then type <code>/mcp</code> to see whether InCloseMail&rsquo;s tools are there. Running <code>codex mcp get inclosemail</code> in a terminal shows whether it&rsquo;s set up; if not, copy the Codex message again and send it once more.</li>
+      <li><strong>Grok doesn&rsquo;t see InCloseMail:</strong> start a new Grok session after connecting, then type <code>/mcps</code> to see whether InCloseMail&rsquo;s tools are there. Running <code>grok mcp doctor inclosemail</code> in a terminal shows whether it&rsquo;s set up and connected; if not, copy the Grok message again and send it once more.</li>
       <li><strong>A mailbox is missing:</strong> it&rsquo;s unchecked under Mailboxes they may use, or isn&rsquo;t open in InCloseMail.</li>
       <li><strong>Drafts aren&rsquo;t saved:</strong> select the drafts box, and check the mailbox isn&rsquo;t read-only.</li>
       <li><strong>During an update</strong> your AI app stays connected, and InCloseMail answers again as soon as it&rsquo;s back. If you set up your AI app before the agent bridge came (its setup names <code>Program Files\InCloseMail\InCloseMail.exe</code>), an update ends its connection: click <strong>Connect Claude Code</strong> again (or copy the new setup) once, and it stays connected from then on.</li>
