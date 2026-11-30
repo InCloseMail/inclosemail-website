@@ -180,9 +180,11 @@ a { color: var(--accent); }
 
 main { padding-top: 40px; padding-bottom: 24px; }
 
-/* The app in light mode, as it looks out of the box; a frame keeps it apart from a dark page. */
+/* The app in light mode, as it looks out of the box; a frame keeps it apart from a dark page.
+   Every screenshot on the site keeps the same space above it, so it never sits right under the text,
+   cards or header before it. */
 .shot {
-  margin: 0 0 40px;
+  margin: 32px 0 40px;
 }
 
 .shot img {
@@ -472,7 +474,7 @@ a.brand { color: inherit; text-decoration: none; }
 .feature-page { max-width: 900px; }
 .feature-page > ul:first-child, .feature-page > p:first-child { margin-top: 0; }
 
-.feature-shot { margin: 8px 0 28px; }
+.feature-shot { margin-bottom: 32px; }
 .feature-shot.narrow img { width: auto; max-width: 100%; }
 .feature-shot a { display: block; }
 .feature-shot figcaption { text-align: left; }
