@@ -100,7 +100,7 @@
 
     <h2 id="turn-on">Turn it on</h2>
     <ol>
-      <li>Open <strong>File &rarr; Options &rarr; Advanced</strong> and find <strong>AI agents</strong>.</li>
+      <li>Open <strong>File &rarr; Options &rarr; AI Agents</strong>.</li>
       <li>Check <strong>Let AI agents on this PC read my mail through InCloseMail</strong>.</li>
       <li>Under <strong>Mailboxes they may use</strong>, uncheck any mailbox the agent should stay out of: for example, an added account or a shared mailbox.</li>
       <li><strong>Let them save drafts in Drafts for me to check and send</strong> is checked, so the agent can write drafts for you. Uncheck it if you don't want that.</li>
@@ -316,7 +316,7 @@
 
     <h2 id="problems">If it doesn&rsquo;t work</h2>
     <ul>
-      <li><strong>The agent says InCloseMail isn&rsquo;t running, or AI agents are off:</strong> open InCloseMail, check the box in File &rarr; Options &rarr; Advanced &rarr; AI agents, and ask again.</li>
+      <li><strong>The agent says InCloseMail isn&rsquo;t running, or AI agents are off:</strong> open InCloseMail, check the box in File &rarr; Options &rarr; AI Agents, and ask again.</li>
       <li><strong>InCloseMail doesn&rsquo;t show in Claude Desktop:</strong> check the config file is valid JSON (one <code>mcpServers</code> section, commas between entries), then restart Claude Desktop completely (from the tray icon too).</li>
       <li><strong>Claude Code doesn&rsquo;t see InCloseMail:</strong> start a new Claude Code session after connecting (a session that was already open doesn&rsquo;t pick it up). Running <code>claude mcp get inclosemail</code> in a terminal shows whether it&rsquo;s set up and connected; if not, click <strong>Connect Claude Code</strong> again and send the message once more.</li>
       <li><strong>Codex doesn&rsquo;t see InCloseMail:</strong> start a new Codex session after connecting, then type <code>/mcp</code> to see whether InCloseMail&rsquo;s tools are there. Running <code>codex mcp get inclosemail</code> in a terminal shows whether it&rsquo;s set up; if not, copy the Codex message again and send it once more.</li>
