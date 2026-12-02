@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InCloseMail security controls - InCloseMail Help</title>
+  <meta name="description" content="A one-page summary of InCloseMail's security controls for audit files: Microsoft 365 access, data at rest and in transit, and the admin policies that limit mail on personal and unmanaged PCs (ISO 27001, SOC 2, Cyber Essentials).">
+  <link rel="canonical" href="https://inclosemail.com/help/security-controls.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="InCloseMail">
+  <meta property="og:title" content="InCloseMail security controls - InCloseMail Help">
+  <meta property="og:description" content="A one-page summary of InCloseMail's security controls for audit files: Microsoft 365 access, data at rest and in transit, and the admin policies that limit mail on personal and unmanaged PCs.">
+  <meta property="og:url" content="https://inclosemail.com/help/security-controls.html">
+  <meta property="og:image" content="https://inclosemail.com/screenshot.png">
+  <meta property="og:image:width" content="1786">
+  <meta property="og:image:height" content="994">
+  <meta property="og:image:alt" content="InCloseMail showing an Inbox: the ribbon across the top; the folder list on the left; the message list in the middle and the open message on the right.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "InCloseMail", "item": "https://inclosemail.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Help", "item": "https://inclosemail.com/help/" },
+          { "@type": "ListItem", "position": 3, "name": "Security controls", "item": "https://inclosemail.com/help/security-controls.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../favicon.ico?v=2" sizes="any">
+  <link rel="apple-touch-icon" href="../logo.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=20261123">
+  <script>
+    // The visitor's own choice of light or dark, if they made one; otherwise the page follows their system setting.
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <style>
+    .sheet table { font-size: 0.92em; }
+    .sheet td:first-child { white-space: nowrap; }
+    .sheet .meta { color: var(--muted, #666); font-size: 0.9em; }
+    /* Printed for an audit file: the sheet alone, on one page. */
+    @media print {
+      .topbar, .help-nav, footer, .no-print { display: none !important; }
+      header.hero { background: none !important; color: #000 !important; padding: 0 !important; }
+      header.hero h1 { font-size: 15pt; margin: 0 0 4pt; color: #000 !important; }
+      .help-layout { display: block !important; }
+      body { font-size: 9.5pt; background: #fff; color: #000; }
+      .sheet h2 { font-size: 11pt; margin: 8pt 0 3pt; }
+      .sheet p, .sheet li { margin: 2pt 0; }
+      .sheet table { font-size: 8.5pt; }
+      .sheet th, .sheet td { padding: 2pt 4pt; }
+      @page { margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero hero-small">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="../">
+          <img src="../logo-96.webp" alt="" width="40" height="40">
+          <span>InCloseMail</span>
+        </a>
+        <button type="button" class="theme-toggle" id="theme-toggle">
+          <span class="icon" aria-hidden="true"></span><span class="label">Dark mode</span>
+        </button>
+      </div>
+      <h1>InCloseMail security controls</h1>
+    </div>
+  </header>
+
+  <div class="wrap help-layout">
+    <nav class="help-nav" aria-label="Help topics">
+      <a href="./">Get started</a>
+      <a href="mail.html">Mail</a>
+      <a href="cleanup.html">Cleaning up mail</a>
+      <a href="ai-agents.html">AI agents</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="people.html">People</a>
+      <a href="tasks.html">Tasks</a>
+      <a href="notes.html">Notes</a>
+      <a href="accounts.html">Accounts and offline</a>
+      <a href="security.html">Lock InCloseMail</a>
+      <a href="keyboard.html">Keyboard shortcuts</a>
+      <a href="troubleshooting.html">Troubleshooting</a>
+      <a href="admin-consent.html">For administrators</a>
+      <a href="security-controls.html" aria-current="page">Security controls</a>
+      <a href="what-it-uses.html">What InCloseMail uses</a>
+      <a href="whats-new.html">What&rsquo;s new</a>
+    </nav>
+
+    <main class="doc sheet">
+    <p class="meta">InCloseMail, an email and calendar client for Microsoft 365 on Windows, by EmuKey LLC. For customers&rsquo; audit files (ISO 27001, SOC 2, Cyber Essentials). Applies to version 26.12 and later. <span class="no-print">Print this page (Ctrl+P) for a one-page copy.</span></p>
+
+    <h2>Access to Microsoft 365</h2>
+    <ul>
+      <li><strong>Microsoft Graph with delegated OAuth 2.0 only.</strong> InCloseMail acts only as the signed-in person, on what that person can already open. No application permissions, no client secret, no server of ours in between: mail goes only between the PC and Microsoft.</li>
+      <li><strong>Sign-in:</strong> Microsoft Entra ID through MSAL (public client), with the Windows account broker or the system browser, so Conditional Access, MFA and sign-in logs apply as usual. No basic authentication anywhere. InCloseMail&rsquo;s multi-tenant app, or your own app registration and tenant (policies <code>ClientId</code>, <code>TenantId</code>). Permissions: see <a href="admin-consent.html#permissions">For administrators</a>.</li>
+      <li><strong>Other protocols:</strong> no POP, no ActiveSync. EWS only for Autodiscover of shared mailboxes. SMTP AUTH (OAuth) only if a user turns on sending through SMTP. IMAP only in a diagnostic the user starts. Turning off IMAP, POP and ActiveSync for your tenant breaks nothing.</li>
+      <li><strong>Revoking access:</strong> an account disabled or deleted in Entra ID is signed out and its mail deleted from the PC as soon as Microsoft says so. Revoked sessions stop all access; with <code>WipeAfterOfflineDays</code>, the mail on the PC is deleted after that many days.</li>
+    </ul>
+
+    <h2>Data at rest on the PC</h2>
+    <ul>
+      <li><strong>Mail kept for offline use</strong> (like Outlook&rsquo;s Cached Exchange Mode; by default 30 days of the folders opened): a SQLCipher-encrypted database per account, its random key protected by Windows DPAPI for the Windows user. Attachments, only if kept: AES-GCM-encrypted files.</li>
+      <li><strong>Sign-in tokens:</strong> MSAL token cache encrypted with DPAPI, per Windows user.</li>
+      <li><strong>Opened attachments:</strong> another app needs a file, so a read-only copy goes to the user&rsquo;s %TEMP%\InCloseMail, deleted after a day (or <code>TempFileMinutes</code>), at sign-out and when InCloseMail locks.</li>
+      <li><strong>Sign-out</strong> deletes the account&rsquo;s mail, attachments and sign-in from the PC; so does uninstalling, unless the person uninstalling unchecks it. An optional app lock (Windows Hello or an authenticator code) hides mail when the PC is left.</li>
+    </ul>
+
+    <h2>Data in transit</h2>
+    <p>HTTPS (TLS, through Windows) to Microsoft only, for all mail, calendar and contact data. Apart from Microsoft: the update check (GitHub) and a daily anonymous usage count (a random install ID and version numbers, never mail or names), both of which can be turned off; details in <a href="what-it-uses.html">What InCloseMail uses</a>.</p>
+
+    <h2>Admin policies for mail on the PC</h2>
+    <p>Set through Group Policy, Intune (ADMX import) or the registry (<code>HKLM</code> or <code>HKCU\SOFTWARE\Policies\InCloseMail</code>), in the <strong>InCloseMail &rarr; Mail on this PC</strong> section of the templates. Users can&rsquo;t change them, and <strong>Help &rarr; About &rarr; Policies</strong> shows every policy in force, where it came from, and what&rsquo;s kept on the PC, with Copy for your audit file.</p>
+    <table>
+      <tr><th>Policy (registry value)</th><th>What it does</th><th>Controls</th></tr>
+      <tr><td><code>OnlineOnly</code></td><td>Keeps no mail on the PC: read straight from Microsoft 365, any copy deleted.</td><td>A.8.12, A.8.10; CC6.1, CC6.7; CE secure configuration</td></tr>
+      <tr><td><code>CacheMaxDays</code></td><td>Keeps at most N days of mail (7 to 7300); older mail is deleted.</td><td>A.8.10, A.5.12; CC6.5</td></tr>
+      <tr><td><code>CacheAttachments</code></td><td>Attachments always or never kept on the PC.</td><td>A.8.12; CC6.7</td></tr>
+      <tr><td><code>CacheSharedMailboxes</code></td><td>Shared mailboxes always or never kept on the PC.</td><td>A.8.12, A.5.15; CC6.1</td></tr>
+      <tr><td><code>TempFileMinutes</code></td><td>Copies of opened attachments deleted after N minutes and when the app closes.</td><td>A.8.10, A.8.12; CC6.5</td></tr>
+      <tr><td><code>BlockDownloads</code></td><td>Like Outlook on the web&rsquo;s &ldquo;no downloads on unmanaged devices&rdquo;: attachments preview, but nothing is saved, opened in another app, dragged out or exported.</td><td>A.8.12, A.7.10; CC6.7; CE BYOD</td></tr>
+      <tr><td><code>DisableOneDriveLinks</code></td><td>Turns off uploading large files to OneDrive; never asks for OneDrive access.</td><td>A.8.12, A.5.14; CC6.7</td></tr>
+      <tr><td><code>WipeAfterOfflineDays</code></td><td>Deletes mail on the PC after N days without reaching Microsoft 365 (lost PC, revoked sessions).</td><td>A.8.1, A.5.11; CC6.5; CE device loss</td></tr>
+      <tr><td><code>LocalDataUnmanagedOnly</code></td><td>Applies the policies above only on PCs not joined to a domain or Entra ID, for a mixed fleet.</td><td>A.8.1, A.6.7; CE BYOD</td></tr>
+      <tr><td><code>DisableAiAgents</code>, <code>MailboxChanges</code>, <code>DisableScriptRules</code>, <code>SyncSettings</code>, <code>DisableUsageStats</code></td><td>Turn off AI agent access, keep mailboxes read-only, turn off script rules, turn off settings sync, turn off the usage count.</td><td>A.8.9, A.8.19; CC6.1, CC8.1</td></tr>
+    </table>
+    <p class="meta">Controls: ISO/IEC 27001:2022 Annex A; SOC 2 Trust Services Criteria (CC); CE = Cyber Essentials. The mapping shows where each policy helps; whether a control is met is for your auditor. Policies are read when InCloseMail starts. Questions: support@inclosemail.com.</p>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
+      <nav aria-label="Legal">
+        <a href="./">Help</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../license.html">License</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../theme.js"></script>
+  <!-- Cloudflare Web Analytics: page views only, no cookies (see privacy.html, "This website"). -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d56dfa70abff4da1890ede9aaacb350c"}'></script>
+</body>
+</html>

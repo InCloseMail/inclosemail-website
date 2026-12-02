@@ -90,6 +90,7 @@
       <a href="keyboard.html">Keyboard shortcuts</a>
       <a href="troubleshooting.html">Troubleshooting</a>
       <a href="admin-consent.html" aria-current="page">For administrators</a>
+      <a href="security-controls.html">Security controls</a>
       <a href="what-it-uses.html">What InCloseMail uses</a>
       <a href="whats-new.html">What&rsquo;s new</a>
     </nav>
@@ -154,6 +155,9 @@
 
     <h2 id="ai-agents">AI agents</h2>
     <p>People can let AI apps on their PC that use the Model Context Protocol (Claude Desktop, Claude Code and others) read the mailboxes they choose, save drafts, and propose folders, rules and messages to move, which change nothing until the person clicks Apply. It&rsquo;s off until they turn it on, works only while InCloseMail is open, and never sends mail; see <a href="ai-agents.html">AI agents</a>. To turn it off for everyone, use the <strong>Turn off AI agents</strong> policy (registry value <code>DisableAiAgents</code>, 1) in InCloseMail&rsquo;s Group Policy and Intune templates. Copy for AI and Export for AI stay, as they only make text the person chooses to paste or save.</p>
+
+    <h2 id="local-data">Mail on personal and unmanaged PCs</h2>
+    <p>Like Outlook&rsquo;s Cached Exchange Mode, InCloseMail keeps an encrypted copy of recent mail on the PC. For personal (BYOD) and unmanaged PCs, the <strong>Mail on this PC</strong> policies in InCloseMail&rsquo;s Group Policy and Intune templates can keep no mail on the PC at all (<code>OnlineOnly</code>), limit how many days are kept (<code>CacheMaxDays</code>), keep or never keep attachments and shared mailboxes, delete opened attachments after a few minutes (<code>TempFileMinutes</code>), block saving mail and attachments as Outlook on the web does on unmanaged devices (<code>BlockDownloads</code>), turn off OneDrive links (<code>DisableOneDriveLinks</code>), and delete the mail on a PC that hasn&rsquo;t reached Microsoft 365 for a number of days (<code>WipeAfterOfflineDays</code>). <code>LocalDataUnmanagedOnly</code> applies them only to PCs not joined to a domain or Microsoft Entra ID. <strong>Help &rarr; About &rarr; Policies</strong> in InCloseMail shows the policies in force on a PC. For your audit file, see the one-page <a href="security-controls.html">Security controls</a> sheet.</p>
 
     <h2 id="remove">Removing InCloseMail</h2>
     <p>In the Entra admin center, <strong>Enterprise applications &rarr; InCloseMail &rarr; Properties &rarr; Delete</strong> removes it and every approval. Signed-in copies stop working at once.</p>
