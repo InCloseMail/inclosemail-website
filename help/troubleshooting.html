@@ -128,6 +128,18 @@
       <li><strong>Install now</strong> needs Windows&rsquo; admin approval. The app closes, updates and reopens.</li>
       <li>Beta builds work until June 30, 2027. After that, a beta build keeps the mail on your PC readable but stops sending and receiving until you install a newer version.</li>
       <li><strong>Help &rarr; What&rsquo;s New</strong> shows what changed in each release.</li>
+      <li>A <strong>critical update</strong> fixes something that shouldn&rsquo;t wait, such as a security problem. The bar and What&rsquo;s New say when an update is critical.</li>
+    </ul>
+
+    <h2 id="automatic-updates">Automatic updates</h2>
+    <p>InCloseMail can install updates by itself, without the admin approval <strong>Install now</strong> asks for. That suits a PC that stays on day and night, for example with an AI agent connected. It&rsquo;s on when you install InCloseMail, with all updates installed nightly.</p>
+    <ul>
+      <li>Change it in <strong>File &rarr; Options &rarr; Classic &rarr; Automatic updates</strong>: turn <strong>Install updates automatically</strong> off, or choose <strong>All updates</strong> or <strong>Critical updates only</strong>.</li>
+      <li><strong>When</strong>: <strong>Nightly, between 1 and 5 AM</strong>, <strong>Every day</strong> at a time you pick, or <strong>Every week on</strong> a day and time you pick. Critical updates don&rsquo;t wait: they install within the hour.</li>
+      <li>Before an update installs, InCloseMail saves the messages you&rsquo;re writing to Drafts, closes any open dialogs as if you had clicked Cancel, and closes. Once the new version is in, it opens again as it was (minimized if it was) and says what it did.</li>
+      <li>If something can&rsquo;t be closed yet, such as a message still sending, InCloseMail stays open and the update tries again an hour later.</li>
+      <li>Only installers signed by EmuKey LLC are installed. The setting is for everyone who uses InCloseMail on the PC, and the section shows when it last checked and what it last installed.</li>
+      <li>Automatic updates need InCloseMail installed with its installer. The installer adds a Windows scheduled task, <strong>InCloseMail Updater</strong>, that checks once an hour; uninstalling removes it.</li>
     </ul>
 
     <h2 id="support">Getting support</h2>
