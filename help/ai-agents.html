@@ -298,6 +298,13 @@
     <p>The agent reads the message, translates it, and InCloseMail shows the translation in place of the original, in the Reading Pane and in the message&rsquo;s own window, subject included. A bar above it says who translated it and from what language. Click <strong>Show original</strong> to see the message as it came, and <strong>Show translation</strong> to go back.</p>
     <p>Nothing in your mailbox changes: the translation is only on your screen, and it lasts until you close InCloseMail. The agent translates into your language unless you ask for another. To reply in the sender&rsquo;s language, ask it to draft the reply.</p>
 
+    <h2 id="local-model">Summarize with your own AI model</h2>
+    <p>If you run an <a href="https://ollama.com/">Ollama</a> server on your own network (on its own, or behind Open WebUI), InCloseMail can ask it for summaries without an agent. Turn it on in <strong>File &rarr; Options &rarr; AI Agents &rarr; Local AI model</strong>: type the server&rsquo;s address (such as <code>http://192.168.1.50</code>), the model and its API key if it needs one, then click <strong>Test connection</strong>. The key stays on this PC, encrypted for your Windows account.</p>
+    <ul>
+      <li><strong>One message:</strong> click <strong>Summarize</strong> on <strong>Home</strong>, on the message menu (<strong>AI &rarr; Summarize</strong>), or on the <strong>Message</strong> tab of a message open in its own window. A bar above the message shows a moving line while the model works, then a sentence or two and anything the message asks you to do.</li>
+      <li><strong>A digest of several:</strong> select several messages (up to 50) and click <strong>Summarize</strong>. A window summarizes each one in turn, with a progress bar, then puts them together: what they say as a whole and everything they ask of you. Click a subject to open that message, <strong>Copy</strong> to paste the digest elsewhere, or <strong>Stop</strong> to keep what&rsquo;s done so far.</li>
+    </ul>
+    <p>Only the messages you summarize go to your server, as plain text without links. Nothing in your mailbox changes.</p>
     <h2 id="privacy">Your privacy</h2>
     <ul>
       <li>Only the mailboxes you checked, only while InCloseMail is open, and only AI apps running on this PC as you.</li>
