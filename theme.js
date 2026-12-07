@@ -1,24 +1,46 @@
-// Dark mode button: switches the page between light and dark and remembers the choice in this browser.
-// Without a choice the page follows the system setting. (The choice is applied early by a script in each page's head.)
+// Color theme switch: System (the default), Light or Dark, the same switch as browsedark.com.
+// The choice is kept in this browser; System follows the computer's setting, even when it changes.
 (function () {
+  var key = 'theme';
   var root = document.documentElement;
-  var button = document.getElementById('theme-toggle');
-  if (!button) return;
-  var system = window.matchMedia('(prefers-color-scheme: dark)');
-  function isDark() { return root.dataset.theme ? root.dataset.theme === 'dark' : system.matches; }
-  function show() {
-    var dark = isDark();
-    button.querySelector('.label').textContent = dark ? 'Light mode' : 'Dark mode';
-    button.querySelector('.icon').textContent = dark ? '\u2600' : '\u263E';
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  var choice = 'system';
+  try {
+    var saved = localStorage.getItem(key);
+    if (saved === 'light' || saved === 'dark') choice = saved;
+  } catch (e) {}
+
+  function apply() {
+    var theme = choice === 'system' ? (media.matches ? 'dark' : 'light') : choice;
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme-choice', choice);
+    var buttons = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-pressed', String(buttons[i].getAttribute('data-theme-set') === choice));
+    }
   }
-  button.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    show();
-  });
-  system.addEventListener('change', show);
-  show();
+
+  function wire() {
+    var buttons = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        choice = this.getAttribute('data-theme-set');
+        try {
+          if (choice === 'system') localStorage.removeItem(key);
+          else localStorage.setItem(key, choice);
+        } catch (e) {}
+        apply();
+      });
+    }
+    apply();
+  }
+
+  apply();
+  var follow = function () { if (choice === 'system') apply(); };
+  if (media.addEventListener) media.addEventListener('change', follow);
+  else if (media.addListener) media.addListener(follow);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
 })();
 
 // Where this visit came from, for the download counter (see privacy.html, "This website"). On the first page of a

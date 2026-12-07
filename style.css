@@ -83,29 +83,9 @@ a { color: var(--accent); }
   gap: 12px;
 }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: none;
-  padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--hero-text);
-  font: inherit;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
 
-.theme-toggle:hover { background: rgba(255, 255, 255, 0.12); }
 
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--hero-text);
-  outline-offset: 2px;
-}
 
-.theme-toggle .icon { font-size: 1rem; line-height: 1; }
 
 .brand {
   display: flex;
@@ -561,3 +541,17 @@ a.brand { color: inherit; text-decoration: none; }
 
 /* Home and pricing screenshots link to the full-size picture, like the feature pages' do. */
 .shot > a { display: block; }
+
+/* Color theme switch: System / Light / Dark, the same switch as browsedark.com (theme.js) */
+.theme-switch {
+  flex: none; display: flex; gap: 2px; padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 11px; background: rgba(255, 255, 255, 0.06);
+}
+.theme-switch button {
+  display: grid; place-items: center; width: 34px; height: 32px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: rgba(255, 255, 255, 0.8); cursor: pointer;
+}
+.theme-switch button:hover { color: var(--hero-text); }
+.theme-switch button[aria-pressed="true"] { background: #ffffff; color: var(--hero-bg); }
+.theme-switch button:focus-visible { outline: 2px solid var(--hero-text); outline-offset: 2px; }
+.theme-switch svg { width: 18px; height: 18px; }
