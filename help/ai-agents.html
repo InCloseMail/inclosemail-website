@@ -132,6 +132,7 @@
     </ol>
     <p>If you&rsquo;d rather do it yourself, run this once in a terminal (your path may differ):</p>
     <pre><code>codex mcp add inclosemail -- "C:\Users\you\AppData\Local\InCloseMail\AgentBridge\InCloseMail.AgentBridge.exe" --mcp</code></pre>
+    <p>If Codex says it can&rsquo;t find its home directory (some apps, such as the ChatGPT desktop app, run commands without one), set <code>CODEX_HOME</code> to the <code>.codex</code> folder in your user folder for that command and for <code>codex mcp get inclosemail</code>. In PowerShell, put <code>$env:CODEX_HOME = 'C:\Users\you\.codex';</code> in front of the command.</p>
 
     <h3 id="grok">Grok: one click</h3>
     <p>Grok connects through <strong>Grok Build</strong>, xAI&rsquo;s own agent for the terminal. To install it, run <code>irm https://x.ai/cli/install.ps1 | iex</code> in PowerShell. It works with a pay-as-you-go API key from <a href="https://console.x.ai">console.x.ai</a> (set <code>XAI_API_KEY</code>) as well as with a Grok sign-in, so you don&rsquo;t need SuperGrok or X Premium.</p>
