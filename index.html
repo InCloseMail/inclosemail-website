@@ -62,7 +62,7 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico?v=4" sizes="any">
   <link rel="apple-touch-icon" href="logo.png?v=4">
-  <link rel="stylesheet" href="style.css?v=20261207">
+  <link rel="stylesheet" href="style.css?v=20261209">
   <script>
     // The visitor's own choice of light or dark, if they made one; otherwise the page follows their system setting.
     // Applied before the page draws, so it doesn't flash the other theme.
@@ -73,6 +73,7 @@
   </script>
 </head>
 <body class="wide">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="hero">
     <div class="wrap">
       <div class="topbar">
@@ -100,7 +101,7 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <figure class="shot">
       <!-- The app in the page's mode: light normally, Dark Mode when the page is dark. -->
       <a class="shot-light" href="screenshot.png"><img src="screenshot.webp" width="1786" height="994"
@@ -115,7 +116,7 @@
       <p class="section-lead">InCloseMail was checked against classic Outlook, screen by screen: if you reach for something out of habit, it&rsquo;s where you expect it.</p>
       <ul class="features">
         <li><a class="feature-link" href="features/layout.html"><strong>The layout you know</strong><span>The ribbon with File, Home, Send / Receive, Folder, View and Help, the Quick Access Toolbar, the folder pane with Favorites, the message list, the reading pane, the To-Do Bar and Tell me.</span></a></li>
-        <li><a class="feature-link" href="features/layout.html"><strong>Outlook&rsquo;s keys and menus</strong><span>Outlook&rsquo;s keyboard shortcuts, Ctrl+1 to Ctrl+4 between Mail, Calendar, People and Tasks, and Outlook&rsquo;s right-click menus on messages, folders, names, calendar items, contacts and tasks.</span></a></li>
+        <li><a class="feature-link" href="features/layout.html"><strong>Outlook&rsquo;s keys and menus</strong><span>Outlook&rsquo;s keyboard shortcuts, Ctrl+1 to Ctrl+5 between Mail, Calendar, People, Tasks and Notes, and Outlook&rsquo;s right-click menus on messages, folders, names, calendar items, contacts and tasks.</span></a></li>
         <li><a class="feature-link" href="features/pst.html"><strong>Bring your .pst files</strong><span>Open an Outlook Data File of any size, import it into your mailbox, or export your mail to one, all without Outlook. Your signatures and Auto-Complete names come over from classic Outlook too.</span></a></li>
         <li><a class="feature-link" href="features/mail.html"><strong>Mail the way you work</strong><span>Conversations, Arrange By and collapsible groups, Change View and View Settings, categories, follow-up flags and reminders, Filter Email, Ignore, Clean Up, Archive and Undo, plus Card view with Conditional Formatting.</span></a></li>
         <li><a class="feature-link" href="features/mail.html"><strong>Focused Inbox</strong><span>Focused and Other, as in Outlook for Microsoft 365, with Always Move to Other for senders you don&rsquo;t need to see first.</span></a></li>
@@ -162,7 +163,7 @@
         <li><a class="feature-link" href="features/dark-mode.html"><strong>Dark Mode that reads the pictures</strong><span>Emailed charts and reports go dark with the message instead of glaring white, dark logos turn light so you can see them, and photos stay as sent. In light mode it works the other way: a report designed on a black or navy page is shown on white.</span></a></li>
         <li><a class="feature-link" href="features/mail.html"><strong>Focused, Other and All</strong><span>An All tab beside Focused and Other, so the whole Inbox is one click away. The Inbox count shows only Focused mail, and a yellow dot tells you when something is waiting in Other.</span></a></li>
         <li><a class="feature-link" href="features/accounts.html"><strong>The same settings on every PC</strong><span>Your settings and signatures follow you to your other PCs, kept in the mailbox of every account you use.</span></a></li>
-        <li><a class="feature-link" href="features/layout.html"><strong>A to Z menus</strong><span>Right-click menus, ribbon drop-downs and lists sorted alphabetically, each group on its own so related commands stay together, and Find a setting in Options. Prefer Outlook&rsquo;s order? Switch it off in Options &rarr; Classic.</span></a></li>
+        <li><a class="feature-link" href="features/layout.html"><strong>A to Z lists</strong><span>Long lists of names (Quick Steps, folders, categories, accounts, settings pages) sorted alphabetically, while menus keep Outlook&rsquo;s order, and Find a setting in Options. Prefer the original order? Switch it off in Options &rarr; Classic.</span></a></li>
         <li><a class="feature-link" href="features/it.html"><strong>Updates by themselves</strong><span>New builds install automatically, each one checked for EmuKey&rsquo;s signature first, and InCloseMail can wake a sleeping PC to install them overnight.</span></a></li>
         <li><a class="feature-link" href="features/analytics.html"><strong>Analytics</strong><span>Who writes to you most, co-workers and companies included, who you write to, your busiest hours and days, how fast you reply, and your biggest folders, all worked out on your PC.</span></a></li>
         <li><a class="feature-link" href="features/look.html"><strong>Themes</strong><span>Beyond Outlook&rsquo;s white, gray and black: Ocean, Forest, Plum and Graphite, each in light and dark, and holiday themes, or one that changes with the season.</span></a></li>
@@ -189,10 +190,11 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal">
+      <nav aria-label="Site">
         <a href="features.html">Features</a>
         <a href="pricing.html">Pricing</a>
         <a href="help/">Help</a>
+        <a href="mailto:support@inclosemail.com">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="license.html">License</a>

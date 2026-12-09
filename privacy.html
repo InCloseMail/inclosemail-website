@@ -43,7 +43,7 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="apple-touch-icon" href="logo.png?v=2">
-  <link rel="stylesheet" href="style.css?v=20261207">
+  <link rel="stylesheet" href="style.css?v=20261209">
   <script>
     // The visitor's own choice of light or dark, if they made one; otherwise the page follows their system setting.
     // Applied before the page draws, so it doesn't flash the other theme.
@@ -54,6 +54,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="hero hero-small">
     <div class="wrap">
       <div class="topbar">
@@ -71,7 +72,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p class="updated">Last updated: December 2026</p>
 
     <p>InCloseMail is a desktop email client for Microsoft 365 and Outlook.com on Windows, published by EmuKey LLC, a limited liability company in the United States (&ldquo;we&rdquo;). This policy explains what the app does with your information. In short: your mail stays between your PC and Microsoft, and we never receive it.</p>
@@ -131,8 +132,8 @@
     </ol>
 
     <h2>This website</h2>
-    <p>inclosemail.com counts its visits with Cloudflare Web Analytics, to learn how many people visit, which pages they read, where they came from and how many download the app. For each page view it records the page, the site that linked to it, the browser, operating system and type of device, and the country. It sets no cookies and stores nothing in your browser, and Cloudflare says it doesn&rsquo;t fingerprint visitors or use IP addresses to follow them. From it we see only totals, never individual visitors. When you click Download, the link also passes through a download counter we run on Cloudflare, which counts each person once a day: it keeps a one-way scramble of your IP address and browser made with a secret that changes every day, so it can't be turned back into your IP address or matched with another day, and your IP address itself isn't stored. To learn which sites and pages lead to downloads, the counter also records for each click when it happened, the page the Download link was on, the first page of your visit, the page on another site that sent you here (without anything after a ? or #) and any campaign tags (utm_source, utm_medium and utm_campaign) on the link you followed. These records hold nothing that identifies you, aren't linked to the scramble above, and are deleted after 90 days. So that they reach the download page, your browser keeps them for that tab only (session storage), until you close it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. The InCloseMail app itself sends nothing to this service.</p>
-    <p>If you use the Dark mode button, your choice is saved in your own browser (local storage) and never sent anywhere. The site is hosted on GitHub Pages; GitHub may log technical information such as IP addresses when pages are served, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+    <p>inclosemail.com counts its visits with Cloudflare Web Analytics, to learn how many people visit, which pages they read, where they came from and how many download the app. For each page view it records the page, the site that linked to it, the browser, operating system and type of device, and the country. It sets no cookies and stores nothing in your browser, and Cloudflare says it doesn&rsquo;t fingerprint visitors or use IP addresses to follow them. From it we see only totals, never individual visitors. When you click Download, the link also passes through a download counter we run on Cloudflare, which counts each person once a day: it keeps a one-way scramble of your IP address and browser made with a secret that changes every day, so it can&rsquo;t be turned back into your IP address or matched with another day, and your IP address itself isn't stored. To learn which sites and pages lead to downloads, the counter also records for each click when it happened, the page the Download link was on, the first page of your visit, the page on another site that sent you here (without anything after a ? or #) and any campaign tags (utm_source, utm_medium and utm_campaign) on the link you followed. These records hold nothing that identifies you, aren't linked to the scramble above, and are deleted after 90 days. So that they reach the download page, your browser keeps them for that tab only (session storage), until you close it. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. The InCloseMail app itself sends nothing to this service.</p>
+    <p>If you choose Light or Dark with the theme switch, your choice is saved in your own browser (local storage) and never sent anywhere. The site is hosted on GitHub Pages; GitHub may log technical information such as IP addresses when pages are served, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
 
     <h2>Changes</h2>
     <p>If a later version of InCloseMail collects any additional data, we will describe it before that version does so. Changes to this policy will be posted on this page.</p>
@@ -144,8 +145,11 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal">
+      <nav aria-label="Site">
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
         <a href="help/">Help</a>
+        <a href="mailto:support@inclosemail.com">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="license.html">License</a>

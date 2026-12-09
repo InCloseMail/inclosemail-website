@@ -71,7 +71,7 @@
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="apple-touch-icon" href="logo.png?v=2">
-  <link rel="stylesheet" href="style.css?v=20261207">
+  <link rel="stylesheet" href="style.css?v=20261209">
   <script>
     // The visitor's own choice of light or dark, if they made one; otherwise the page follows their system setting.
     // Applied before the page draws, so it doesn't flash the other theme.
@@ -82,6 +82,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="hero hero-small">
     <div class="wrap">
       <div class="topbar">
@@ -99,7 +100,7 @@
     </div>
   </header>
 
-  <main class="wrap doc">
+  <main id="main" class="wrap doc">
     <p>InCloseMail.msi should start downloading in a moment. If it doesn&rsquo;t, <a id="msi" href="https://icm-get.silent-math-ce11.workers.dev/">download it here</a>.</p>
     <p>Run it once it has downloaded. You need Windows 10 (version 1809) or Windows 11, 64-bit. To look around before signing in, choose <em>Try demo mode</em> when it starts.</p>
     <p><a href="help/">Getting started and help</a> &middot; <a href="./">Back to the home page</a></p>
@@ -108,10 +109,11 @@
   <footer>
     <div class="wrap footer-row">
       <span>&copy; 2026 <a href="https://emukey.com">EmuKey LLC</a></span>
-      <nav aria-label="Legal">
+      <nav aria-label="Site">
         <a href="features.html">Features</a>
         <a href="pricing.html">Pricing</a>
         <a href="help/">Help</a>
+        <a href="mailto:support@inclosemail.com">Support</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="license.html">License</a>
@@ -126,7 +128,10 @@
     // The link goes through EmuKey's download counter (icm-get), which counts the download and sends the browser on to
     // the newest installer on GitHub. It downloads through a hidden frame, so this page stays as it is instead of starting to leave (which some
     // browsers showed as a white page under the footer in dark mode).
-    setTimeout(function () {
+    // Crawlers, link checkers and automated browsers don't start it, so they aren't counted as downloads;
+    // the link above still works for them.
+    var automated = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|checker/i.test(navigator.userAgent);
+    if (!automated) setTimeout(function () {
       var frame = document.createElement('iframe');
       frame.hidden = true;
       frame.title = 'Download';
