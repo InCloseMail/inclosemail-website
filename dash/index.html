@@ -59,6 +59,8 @@
     a { color: var(--accent); }
     details summary { cursor: pointer; }
     details ul { color: var(--muted); font-size: 0.88rem; max-width: 75ch; }
+    .banner { background: var(--accent); color: var(--surface); border-radius: 8px; padding: 12px 16px; font-weight: 600; display: flex; flex-direction: column; gap: 2px; }
+    .banner span { font-weight: 400; }
   </style>
 </head>
 <body>
@@ -67,6 +69,8 @@
       <h1>InCloseMail stats</h1>
       <span class="muted" id="asof">Loading…</span>
     </header>
+    <div id="activity" class="banner" hidden></div>
+    <p id="activity-quiet" class="muted" hidden></p>
     <p id="error" hidden></p>
 
     <section id="installs">
@@ -364,9 +368,41 @@
       ]), 5);
     }
 
+    // "Increased activity": the last 7 days (ending yesterday, Central) against the weekly average of the 4 weeks before.
+    // Flagged when at least FACTOR times that average AND at least MIN more. Try it with ?factor=0&min=0 in the address.
+    const params = new URLSearchParams(location.search);
+    const FACTOR = Number(params.get('factor') ?? 1.5), MIN = Number(params.get('min') ?? 5);
+    const SIGNALS = { new_installs: 'new installs', active: 'active installs', downloads: 'website downloads' };
+    function drawActivity(a) {
+      const box = document.getElementById('activity'), quiet = document.getElementById('activity-quiet');
+      box.hidden = true; quiet.hidden = true;
+      if (!a || !a.signals) return;
+      const jumps = [];
+      for (const [key, name] of Object.entries(SIGNALS)) {
+        const w = a.signals[key];
+        if (!w || w.length < 5) continue;
+        const avg = (w[1] + w[2] + w[3] + w[4]) / 4;
+        if (w[0] >= FACTOR * avg && w[0] - avg >= MIN) {
+          const up = avg > 0 ? ` (+${Math.round(100 * (w[0] - avg) / avg)}%)` : '';
+          jumps.push(`${fmt.format(w[0])} ${name} this week vs ${avg.toLocaleString(undefined, { maximumFractionDigits: 1 })}/week average${up}`);
+        }
+      }
+      const span = a.weeks && a.weeks[0] ? `${day(a.weeks[0].from)} to ${day(a.weeks[0].to)}` : 'the last 7 days';
+      if (jumps.length) {
+        const lines = jumps.map((j) => { const s = document.createElement('span'); s.textContent = j; return s; });
+        box.replaceChildren('Increased activity', ...lines);
+        box.title = `${span}, against the weekly average of the 4 weeks before`;
+        box.hidden = false;
+      } else {
+        quiet.textContent = `No increased activity: ${span} is in line with the 4 weeks before.`;
+        quiet.hidden = false;
+      }
+    }
+
     let data;
     function draw() {
       if (!data) return;
+      drawActivity(data.activity);
       const today = new Date().toISOString().slice(0, 10);
       const i = data.installs;
       set('t-ever', fmt.format(i.ever)); set('t-today', fmt.format(i.today)); set('t-week', fmt.format(i.week)); set('t-month', fmt.format(i.month));
