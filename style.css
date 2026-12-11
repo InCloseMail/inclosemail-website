@@ -564,3 +564,17 @@ a.brand { color: inherit; text-decoration: none; }
 
 /* The home page's trademark line sits centered at the bottom. */
 .note.trademark { text-align: center; }
+
+/* Site review fixes 2026-12-11 */
+.footer-row nav { flex-wrap: wrap; gap: 8px 16px; }
+.topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-left: auto; font-weight: 600; }
+.topnav a { color: var(--hero-text); text-decoration: none; opacity: .9; }
+.topnav a:hover, .topnav a[aria-current="page"] { opacity: 1; text-decoration: underline; }
+.topnav .topnav-download { padding: 5px 12px; border-radius: 6px; background: #acece0; color: #024948; opacity: 1; }
+.feature-intro { font-size: 1.05rem; color: var(--muted); margin: 0 0 18px; }
+.facts { margin: 16px 0; padding-left: 20px; }
+.facts li { margin-bottom: 8px; }
+@media (max-width: 600px) {
+  .topbar { flex-wrap: wrap; }
+  .topnav { order: 3; width: 100%; margin-left: 0; gap: 6px 14px; }
+}
