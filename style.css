@@ -578,3 +578,14 @@ a.brand { color: inherit; text-decoration: none; }
   .topbar { flex-wrap: wrap; }
   .topnav { order: 3; width: 100%; margin-left: 0; gap: 6px 14px; }
 }
+
+/* Homepage (2026-12-11): fewer, merged cards in even rows, clear chapters, and a note for phone visitors. */
+@media (min-width: 600px) { .features.features-home { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .features.features-home { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.wide main > section + section { margin-top: 64px; }
+.wide main > section > h2 { font-size: 1.6rem; margin-bottom: 18px; }
+.wide main > section > h2 + .section-lead { margin-top: -8px; }
+.also { color: var(--muted); margin: 16px 0 0; }
+.cta-phone { display: none; margin: 10px 0 0; font-size: 0.9rem; opacity: 0.9; }
+@media (max-width: 720px) { .cta-phone { display: block; } }
+.glance-title { font-size: 1.05rem; margin: 24px 0 12px; }
