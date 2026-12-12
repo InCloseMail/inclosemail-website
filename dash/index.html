@@ -18,6 +18,8 @@
               --accent: #acece0; --accent-2: #f0a85a; --grid: #333333; --page-end: #000000; }
     }
     * { box-sizing: border-box; }
+    /* hidden wins over display rules such as .banner's flex (the hidden banner showed as an empty bar). */
+    [hidden] { display: none !important; }
     /* Past the end of the page (below a short page, overscroll): white in light mode, black in dark mode.
        :root and !important outrank the Dark Reader extension's "html { background: white !important }". */
     :root { background: var(--page-end) !important; }
@@ -73,6 +75,24 @@
     <p id="activity-quiet" class="muted" hidden></p>
     <p id="error" hidden></p>
 
+    <!-- Trend first (owner, 2026-12-12): the daily charts sit at the top, so new activity shows at a glance. -->
+    <section id="trend">
+      <h2>Trend</h2>
+      <p class="muted" id="trend-line">&nbsp;</p>
+      <div class="two">
+        <div class="panel">
+          <h2>Active installs each day</h2>
+          <div class="legend"><span><i style="background:var(--accent)"></i>Active</span><span><i style="background:var(--accent-2)"></i>New installs</span></div>
+          <div class="chart" id="c-daily"></div>
+        </div>
+        <div class="panel">
+          <h2>People downloading each day</h2>
+          <p class="muted">Different people who clicked Download on inclosemail.com that day. Not the app's updater, and not crawlers.</p>
+          <div class="chart" id="c-site"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="installs">
       <h2>Installs in use</h2>
       <div class="tiles">
@@ -82,11 +102,6 @@
         <div class="tile"><span class="label">Active, last 30 days</span><span class="big" id="t-month">—</span><span class="muted" id="t-month-delta">Started at least once</span></div>
       </div>
       <p class="muted" id="t-stopped" hidden></p>
-      <div class="panel">
-        <h2>Active installs each day</h2>
-        <div class="legend"><span><i style="background:var(--accent)"></i>Active</span><span><i style="background:var(--accent-2)"></i>New installs</span></div>
-        <div class="chart" id="c-daily"></div>
-      </div>
       <div class="two">
         <div class="panel"><h2>Versions in use</h2><p class="muted">Each install's latest version, last 7 days</p><div class="bars" id="b-versions"></div></div>
         <div class="panel"><h2>Windows</h2><p class="muted">Installs active in the last 30 days</p><div class="bars" id="b-windows"></div></div>
@@ -131,11 +146,7 @@
         <div class="tile"><span class="label">People, last 30 days</span><span class="big" id="s-month">—</span><span class="muted">Unique each day, added up</span></div>
         <div class="tile"><span class="label">Download clicks, last 30 days</span><span class="big" id="s-clicks">—</span><span class="muted">Every click on Download</span></div>
       </div>
-      <div class="panel">
-        <h2>People downloading each day</h2>
-        <p class="muted">Different people who clicked Download on inclosemail.com that day. Not the app's updater, and not crawlers.</p>
-        <div class="chart" id="c-site"></div>
-      </div>
+      <p class="muted">The daily chart is at the top of the page, under Trend.</p>
     </section>
 
     <section id="sources">
@@ -449,6 +460,14 @@
       bars(document.getElementById('c-site'), site.map((r) => ({
         label: day(r.day), value: r.people, partial: r.day === today, tip: `${day(r.day)}${partial(r.day)}: ${fmt.format(r.people)} people, ${fmt.format(r.clicks)} clicks`,
       })));
+
+      // Trend line: the last 30 days (today included) against the 30 before, like stats.remadebyai.com.
+      const between = (rows, key, from, to) => rows.filter((r) => r.day >= from && r.day < to).reduce((s, r) => s + (r[key] || 0), 0);
+      const signed = (d) => `${d > 0 ? '+' : d < 0 ? '−' : '±'}${fmt.format(Math.abs(d))}`;
+      const vs = (now, before, what) => `${fmt.format(now)} ${what} (${signed(now - before)} vs the 30 days before)`;
+      const fresh30 = between(data.first_seen, 'fresh', since(29), addDays(today, 1)), freshPrev = between(data.first_seen, 'fresh', since(59), since(29));
+      const people30 = between(site, 'people', since(29), addDays(today, 1)), peoplePrev = between(site, 'people', since(59), since(29));
+      set('trend-line', `Last 30 days (Central): ${vs(fresh30, freshPrev, 'new installs')}, ${vs(people30, peoplePrev, 'people downloading')}. Today's bars are faint: the day isn't over.`);
 
       drawSources(data.clicks || []);
 
