@@ -69,7 +69,8 @@
     .mine label { display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; }
     .mine input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
     .mine #mine-text { color: var(--muted); flex: 1 1 260px; }
-    .mine .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mine .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+    .mine .buttons label { font-weight: 400; }
     .mine button { font: inherit; font-size: 0.85rem; color: var(--text); background: var(--bg); border: 1px solid var(--border);
                    border-radius: 6px; padding: 5px 12px; cursor: pointer; }
     .mine button:hover:not(:disabled) { border-color: var(--accent); }
@@ -86,7 +87,7 @@
       <label><input type="checkbox" id="include"> Include my PCs</label>
       <span id="mine-text"></span>
       <span class="buttons">
-        <button type="button" id="mark">These are my PCs (this network)</button>
+        <label title="Every time you open this page signed in, the network you're on is marked as yours. Saved for every browser."><input type="checkbox" id="auto"> Mark my network automatically</label>
         <button type="button" id="forget">Forget my networks</button>
       </span>
     </div>
@@ -243,7 +244,7 @@
       <summary>What these numbers count</summary>
       <ul>
         <li>Networks are the different internet connections the reports came from: one home or office is one network, however many PCs it has (an IPv4 address, or the first half of an IPv6 address). Only a salted one-way hash of the network is kept, with the report, never the IP address; they're counted from the day the counter started keeping them.</li>
-        <li>"Include my PCs": unless it's checked, every number leaves out your own PCs. "These are my PCs (this network)" marks the network you're on as yours and hides every install that reports from it, then or later (an install stays hidden on other networks too); downloads and download clicks from a marked network are left out as well. If your address changes, press it again on the new one. "Forget my networks" counts everything again.</li>
+        <li>"Include my PCs": unless it's checked, every number leaves out your own PCs. While "Mark my network automatically" is checked (the default, saved for every browser), opening this page marks the network you're on as yours and hides every install that reports from it, then or later (an install stays hidden on other networks too); downloads and download clicks from a marked network are left out as well. A new home address is marked the next time you open the page. Unchecking it keeps the networks already marked. "Forget my networks" counts everything again and turns automatic marking off.</li>
         <li>Installs come from the app's anonymous daily report (from 26.11.1002 on): one per Windows user on a PC, your own test copies included. Older versions don't report.</li>
         <li>"New installs" are installs whose first report was their first ever launch. Until the app release after 26.11.1002, an older install that updated is counted as new too.</li>
         <li>Website downloads count each person once a day: a one-way scramble of their IP address and browser with a secret that changes daily, so people can't be told apart across days and no IP address is kept. They start on 2026-11-10.</li>
@@ -580,22 +581,34 @@
       set('asof', 'As of ' + new Date(data.as_of).toLocaleString());
     }
 
-    // EmuKey's own PCs: hidden unless "Include my PCs" is checked (remembered in this browser).
+    // EmuKey's own PCs: hidden unless "Include my PCs" is checked (remembered in this browser). The network this page is
+    // opened from is marked as the owner's by itself while "Mark my network automatically" is on (owner 2026-12-12:
+    // automatic, with an option to turn it off; saved on the server, so it holds in every browser).
     const includeBox = document.getElementById('include');
+    const autoBox = document.getElementById('auto');
     includeBox.checked = localStorage.getItem('icm-include-my-pcs') === '1';
+    let autoTried = false; // one automatic mark per page load, so a refused one isn't retried in a loop
     function drawMine(m) {
       const bar = document.getElementById('mine');
       if (!m) { bar.hidden = true; return; }
       bar.hidden = false;
       includeBox.checked = m.include;
+      autoBox.checked = m.auto !== false;
+      autoBox.disabled = false;
       const pcs = (k) => `${fmt.format(k)} of your PC${k === 1 ? '' : 's'}`;
       const first = m.include ? `${pcs(m.hidden)} included.` : `${pcs(m.hidden)} hidden.`;
       const here = m.this_network === true ? 'This network is marked as yours.'
         : m.this_network === false ? "This network isn't marked as yours."
         : "Networks can't be marked yet: the counter's NET_SALT secret isn't set.";
       set('mine-text', `${first} ${here}`);
-      document.getElementById('mark').disabled = !m.can_mark || m.this_network === true;
       document.getElementById('forget').disabled = !m.nets && !m.hidden;
+    }
+    // After the numbers load: mark this network if it should be and isn't yet, then load the numbers without it.
+    function autoMark(m) {
+      if (!m || autoTried || m.auto === false || !m.can_mark || m.this_network !== false) return false;
+      autoTried = true;
+      post('mine', null);
+      return true;
     }
     let releases;
     function load() {
@@ -606,19 +619,22 @@
           // asks GitHub itself (once).
           if (!d.releases || !d.releases.length) d.releases = releases ??= await githubReleases().catch(() => []);
           data = d; draw();
+          autoMark(d.mine);
         })
         .catch((e) => { const p = document.getElementById('error'); p.hidden = false; p.textContent = e.message || "The numbers didn't load."; set('asof', ''); });
     }
     includeBox.addEventListener('change', () => { localStorage.setItem('icm-include-my-pcs', includeBox.checked ? '1' : '0'); load(); });
-    async function post(path, button) {
-      button.disabled = true;
-      const r = await fetch(path, { method: 'POST', cache: 'no-store' }).catch(() => null);
+    async function post(path, control, body) {
+      if (control) control.disabled = true;
+      const init = { method: 'POST', cache: 'no-store' };
+      if (body) { init.headers = { 'Content-Type': 'application/json' }; init.body = JSON.stringify(body); }
+      const r = await fetch(path, init).catch(() => null);
       if (!r || !r.ok) { const p = document.getElementById('error'); p.hidden = false; p.textContent = `That didn't work (${r ? r.status : 'no connection'}).`; }
       await load();
     }
-    document.getElementById('mark').addEventListener('click', (e) => post('mine', e.currentTarget));
+    autoBox.addEventListener('change', () => post('settings', autoBox, { auto_mark: autoBox.checked }));
     document.getElementById('forget').addEventListener('click', (e) => {
-      if (confirm('Forget your networks? Your PCs, downloads and clicks will be counted again until you mark a network again.')) post('forget', e.currentTarget);
+      if (confirm('Forget your networks? Your PCs, downloads and clicks will be counted again, and automatic marking is turned off until you check it again.')) post('forget', e.currentTarget);
     });
     load();
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
