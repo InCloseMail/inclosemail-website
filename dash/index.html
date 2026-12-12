@@ -77,10 +77,11 @@
       <h2>Installs in use</h2>
       <div class="tiles">
         <div class="tile"><span class="label">Installs ever</span><span class="big" id="t-ever">—</span><span class="muted">Different installs that reported</span></div>
-        <div class="tile"><span class="label">Active today</span><span class="big" id="t-today">—</span><span class="muted">Started today (UTC)</span></div>
-        <div class="tile"><span class="label">Active, last 7 days</span><span class="big" id="t-week">—</span><span class="muted">Started at least once</span></div>
-        <div class="tile"><span class="label">Active, last 30 days</span><span class="big" id="t-month">—</span><span class="muted">Started at least once</span></div>
+        <div class="tile"><span class="label">Active today</span><span class="big" id="t-today">—</span><span class="muted">Started today so far (Central)</span></div>
+        <div class="tile"><span class="label">Active, last 7 days</span><span class="big" id="t-week">—</span><span class="muted" id="t-week-delta">Started at least once</span></div>
+        <div class="tile"><span class="label">Active, last 30 days</span><span class="big" id="t-month">—</span><span class="muted" id="t-month-delta">Started at least once</span></div>
       </div>
+      <p class="muted" id="t-stopped" hidden></p>
       <div class="panel">
         <h2>Active installs each day</h2>
         <div class="legend"><span><i style="background:var(--accent)"></i>Active</span><span><i style="background:var(--accent-2)"></i>New installs</span></div>
@@ -118,7 +119,7 @@
       </div>
       <div class="panel">
         <h2>Installs up to date each day</h2>
-        <p class="muted">Share of that day's installs running the newest release published before the day began (UTC), or a newer one.</p>
+        <p class="muted">Share of that day's installs running the newest release published before the day began, or a newer one. Days are US Central (UTC before December 11, 2026).</p>
         <div class="chart" id="c-uptodate"></div>
       </div>
     </section>
@@ -243,8 +244,10 @@
       const labelEvery = Math.max(1, Math.ceil(rows.length / Math.floor((w - left) / 60)));
       rows.forEach((r, i) => {
         const x = left + i * bw + gap / 2, bwid = Math.max(1, bw - gap);
-        el('rect', { x, width: bwid, y: y(r.value), height: h - bottom - y(r.value), fill: color }, svg);
-        if (r.extra) el('rect', { x, width: bwid, y: y(Math.min(r.extra, r.value)), height: h - bottom - y(Math.min(r.extra, r.value)), fill: extraColor }, svg);
+        // Today's bar is still filling: drawn faint (stats review 2026-12-11).
+        const faint = r.partial ? { 'fill-opacity': 0.4 } : {};
+        el('rect', { x, width: bwid, y: y(r.value), height: h - bottom - y(r.value), fill: color, ...faint }, svg);
+        if (r.extra) el('rect', { x, width: bwid, y: y(Math.min(r.extra, r.value)), height: h - bottom - y(Math.min(r.extra, r.value)), fill: extraColor, ...faint }, svg);
         if (i % labelEvery === 0) el('text', { x: x + bwid / 2, y: h - 6, 'text-anchor': 'middle' }, svg).textContent = r.label;
         const hit = el('rect', { x: left + i * bw, width: bw, y: 0, height: h - bottom, fill: 'transparent' }, svg);
         hit.addEventListener('pointermove', (e) => {
@@ -403,27 +406,48 @@
     function draw() {
       if (!data) return;
       drawActivity(data.activity);
-      const today = new Date().toISOString().slice(0, 10);
+      // Days are US Central dates; the newest (today) is partial.
+      const today = data.today || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+      const partial = (d) => (d === today ? ' (today, so far)' : '');
       const i = data.installs;
       set('t-ever', fmt.format(i.ever)); set('t-today', fmt.format(i.today)); set('t-week', fmt.format(i.week)); set('t-month', fmt.format(i.month));
+      const delta = (now, before, what) => {
+        if (before == null) return 'Started at least once';
+        const d = now - before;
+        return `Started at least once · ${d > 0 ? '+' : d < 0 ? '−' : '±'}${fmt.format(Math.abs(d))} vs ${what}`;
+      };
+      set('t-week-delta', delta(i.week, i.week_before, 'last week'));
+      set('t-month-delta', delta(i.month, i.month_before, 'last month'));
+      // Stopped reporting: no reports yesterday while the 7 days before averaged more than 5 (the counter or the app's
+      // report may be broken), shown as an alert; otherwise, installs that went quiet, as a note.
+      const activeOn = Object.fromEntries(data.daily.map((r) => [r.day, r.active]));
+      const dayBefore = (n) => new Date(Date.parse(today + 'T12:00:00Z') - n * 86400000).toISOString().slice(0, 10);
+      const weekAverage = [2, 3, 4, 5, 6, 7, 8].reduce((s, n) => s + (activeOn[dayBefore(n)] ?? 0), 0) / 7;
+      const silent = !(activeOn[dayBefore(1)] > 0) && weekAverage > 5;
+      const stopped = document.getElementById('t-stopped');
+      stopped.className = silent ? 'banner' : 'muted';
+      stopped.hidden = !silent && !i.stopped;
+      stopped.textContent = silent
+        ? `Stopped reporting: no reports yesterday, against ${weekAverage.toLocaleString(undefined, { maximumFractionDigits: 1 })} a day in the 7 days before. Check the counter and the app's daily report.`
+        : `Went quiet: ${fmt.format(i.stopped ?? 0)} install${i.stopped === 1 ? '' : 's'} reported in the week before last and not since (uninstalled, or not started).`;
 
       const fresh = Object.fromEntries(data.first_seen.map((r) => [r.day, r]));
       bars(document.getElementById('c-daily'), data.daily.map((r) => ({
-        label: day(r.day), value: r.active, extra: fresh[r.day]?.fresh ?? 0,
-        tip: `${day(r.day)}: ${fmt.format(r.active)} active, ${fmt.format(fresh[r.day]?.fresh ?? 0)} new, ${fmt.format(fresh[r.day]?.existing ?? 0)} updated and seen first`,
+        label: day(r.day), value: r.active, extra: fresh[r.day]?.fresh ?? 0, partial: r.day === today,
+        tip: `${day(r.day)}${partial(r.day)}: ${fmt.format(r.active)} active, ${fmt.format(fresh[r.day]?.fresh ?? 0)} new, ${fmt.format(fresh[r.day]?.existing ?? 0)} updated and seen first`,
       })));
       list(document.getElementById('b-versions'), data.versions.map((r) => ({ label: r.version, value: r.installs })));
       const edition = (w) => (Number(w.split('.')[2]) >= 22000 ? 'Windows 11' : 'Windows 10');
       list(document.getElementById('b-windows'), data.windows.map((r) => ({ label: `${edition(r.windows)} (${r.windows.split('.')[2]})`, value: r.installs })));
 
       const site = data.site_downloads || [];
-      const since = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+      const since = (n) => new Date(Date.parse(today + 'T12:00:00Z') - n * 86400000).toISOString().slice(0, 10);
       const sum = (rows, key, from) => rows.filter((r) => r.day >= from).reduce((s, r) => s + r[key], 0);
       set('s-week', fmt.format(sum(site, 'people', since(6))));
       set('s-month', fmt.format(sum(site, 'people', since(29))));
       set('s-clicks', fmt.format(sum(site, 'clicks', since(29))));
       bars(document.getElementById('c-site'), site.map((r) => ({
-        label: day(r.day), value: r.people, tip: `${day(r.day)}: ${fmt.format(r.people)} people, ${fmt.format(r.clicks)} clicks`,
+        label: day(r.day), value: r.people, partial: r.day === today, tip: `${day(r.day)}${partial(r.day)}: ${fmt.format(r.people)} people, ${fmt.format(r.clicks)} clicks`,
       })));
 
       drawSources(data.clicks || []);
