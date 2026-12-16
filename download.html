@@ -102,9 +102,10 @@
   </header>
 
   <main id="main" class="wrap doc">
-    <p>InCloseMail.msi should start downloading in a moment. If it doesn&rsquo;t, <a id="msi" href="https://icm-get.silent-math-ce11.workers.dev/">download it here</a>.</p>
+    <p><span class="file-name">InCloseMail.msi</span> should start downloading in a moment. If it doesn&rsquo;t, <a id="msi" href="https://icm-get.silent-math-ce11.workers.dev/">download it here</a>.</p>
+    <p id="both-note" hidden>It installs InCloseMail and <a href="https://inclosedesk.com">InCloseDesk</a> together. Each app is then listed in Windows Settings, Apps, and updates by itself. To install only InCloseMail, clear the InCloseDesk box in the setup window.</p>
     <ul class="facts">
-      <li><strong>Digitally signed by EmuKey LLC.</strong> To check, right-click InCloseMail.msi, choose Properties, then Digital Signatures.</li>
+      <li><strong>Digitally signed by EmuKey LLC.</strong> To check, right-click <span class="file-name">InCloseMail.msi</span>, choose Properties, then Digital Signatures.</li>
       <li><strong>Windows 10 (version 1809) or Windows 11, 64-bit.</strong> Free for personal use; see <a href="pricing.html">pricing</a> for business.</li>
       <li><strong>Windows SmartScreen</strong> may ask once while a new release builds its reputation: choose More info, then Run anyway, after checking the publisher is EmuKey LLC.</li>
       <li><strong>Updates install from inside the app.</strong> Uninstall any time from Windows Settings, Apps. See <a href="help/whats-new.html">what&rsquo;s new</a>.</li>
@@ -129,6 +130,15 @@
     </div>
   </footer>
 
+  <script>
+    // "Get both apps" (download.html?app=both): the combined setup, InCloseMail-Setup.exe, which installs InCloseDesk too.
+    // Set before theme.js, which adds where the visit came from to the link.
+    if (new URLSearchParams(location.search).get('app') === 'both') {
+      document.getElementById('msi').href = 'https://icm-get.silent-math-ce11.workers.dev/?app=both';
+      document.querySelectorAll('.file-name').forEach(function (s) { s.textContent = 'InCloseMail-Setup.exe'; });
+      document.getElementById('both-note').hidden = false;
+    }
+  </script>
   <script src="theme.js"></script>
   <script>
     // This page exists so a visit to it counts a Download click (the analytics count page views only). The installer
