@@ -165,6 +165,25 @@
     <h3 id="other-apps">Other AI apps</h3>
     <p>Any app that can start a local MCP server can use InCloseMail: give it the command <code>InCloseMail.AgentBridge.exe</code> (in <code>%LOCALAPPDATA%\InCloseMail\AgentBridge</code>) with the argument <code>--mcp</code>, as in the settings above.</p>
 
+    <h2 id="claude-web">Use InCloseMail in Claude on the web and phone</h2>
+    <p>Claude at claude.ai and in the Claude phone app can read your mail, calendar and contacts through InCloseMail, as a custom connector. It can only read: it can&rsquo;t send, change or delete anything. It&rsquo;s separate from the AI apps on your PC above, and off until you turn it on.</p>
+    <ol>
+      <li>In InCloseMail, choose <strong>File &rarr; Options &rarr; AI Agents</strong>. Under <strong>Claude on the web and phone</strong>, check <strong>Allow Claude to read my mail</strong>, then click <strong>OK</strong>.</li>
+      <li>Open Options there again and click <strong>Copy</strong> next to the connector&rsquo;s address.</li>
+      <li>In Claude, open <strong>Settings &rarr; Connectors</strong>, choose <strong>Add custom connector</strong>, name it InCloseMail and paste the address. On a Team or Enterprise plan, an owner adds it for the organization first.</li>
+      <li>Click <strong>Connect</strong>. A sign-in page opens with a 6-digit code. Click <strong>Open InCloseMail</strong>.</li>
+      <li>InCloseMail asks <strong>Approve Claude?</strong> Check that the code is the same and that you started this yourself, then click <strong>Approve</strong>. Your browser finishes the sign-in.</li>
+    </ol>
+    <p>If InCloseMail doesn&rsquo;t open, or you&rsquo;re signing in on another device, click <strong>Get a code</strong> in the same part of Options and type that code on the sign-in page.</p>
+    <p>Then ask Claude things like &ldquo;What came in today that needs an answer?&rdquo; or &ldquo;When am I free on Thursday?&rdquo;</p>
+    <ul>
+      <li><strong>InCloseMail must be open on your PC.</strong> When it isn&rsquo;t, Claude says so.</li>
+      <li><strong>Claude reads only the mailboxes you allow AI agents to use</strong> in Options.</li>
+      <li><strong>To disconnect Claude,</strong> click <strong>Remove</strong> next to it under <strong>Connected apps</strong> in Options. It stops working at once. Disconnecting in Claude alone doesn&rsquo;t remove it from InCloseMail.</li>
+      <li><strong>Never approve a sign-in you didn&rsquo;t start.</strong> If someone sends you a link to connect InCloseMail, don&rsquo;t use it: it could connect their Claude to your mail.</li>
+    </ul>
+    <p>What Claude asks for passes through a relay we run on Cloudflare, over encrypted connections, and isn&rsquo;t stored or logged there. See the <a href="../privacy.html#features">privacy policy</a>.</p>
+
     <h2 id="what-it-can-do">What an agent can do</h2>
     <ul>
       <li><strong>Read:</strong> list your mailboxes and folders, list and search messages (as the search box does, with <code>from:</code>, <code>subject:</code> and so on), and read a message or a whole conversation. Messages reach the agent as clean text, without the quoted earlier replies.</li>
