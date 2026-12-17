@@ -150,6 +150,7 @@ a { color: var(--accent); }
 .cta-note {
   margin: 12px 0 0;
   font-size: 0.9rem;
+  font-style: italic;
   opacity: 0.85;
 }
 
