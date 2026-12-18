@@ -95,9 +95,9 @@ a { color: var(--accent); }
   font-weight: 600;
 }
 
+/* The icon is a transparent in-tray: no tile or ring around it. */
 .brand img {
-  border-radius: 9px;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  display: block;
 }
 
 .hero h1 {
