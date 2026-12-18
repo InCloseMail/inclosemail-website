@@ -12,6 +12,9 @@
 # The logo (the app's assets/icon/icon-source.png, scaled down).
 !logo.png
 !logo-96.webp
+# Square icons at multiples of 48 px, the sizes Google's site icon (which claude.ai shows for the connector) needs.
+!icon-48.png
+!icon-192.png
 # The feature pages' pictures, also taken in demo mode (features/*.html).
 !features/img/*.png
 # Their lighter WebP copies, which the pages show (the PNG opens on click).
