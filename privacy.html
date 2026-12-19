@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy - InCloseMail</title>
-  <meta name="description" content="How InCloseMail handles your information: your mail stays between your PC and Microsoft, what is stored and encrypted on your PC, and what this website counts.">
+  <meta name="description" content="How InCloseMail handles your information: your mail stays between your PC and Microsoft or Google, how Gmail data is used under Google&rsquo;s Limited Use rules, what is stored and encrypted on your PC, and what this website counts.">
   <link rel="canonical" href="https://inclosemail.com/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="InCloseMail">
   <meta property="og:title" content="Privacy Policy - InCloseMail">
-  <meta property="og:description" content="How InCloseMail handles your information: your mail stays between your PC and Microsoft, what is stored and encrypted on your PC, and what this website counts.">
+  <meta property="og:description" content="How InCloseMail handles your information: your mail stays between your PC and Microsoft or Google, how Gmail data is used under Google&rsquo;s Limited Use rules, what is stored and encrypted on your PC, and what this website counts.">
   <meta property="og:url" content="https://inclosemail.com/privacy.html">
   <meta property="og:image" content="https://inclosemail.com/screenshot.png">
   <meta property="og:image:width" content="1786">
@@ -76,15 +76,41 @@
   </header>
 
   <main id="main" class="wrap doc">
-    <p class="updated">Last updated: December 2026</p>
+    <p class="updated">Last updated: December 19, 2026</p>
 
-    <p>InCloseMail is a desktop email client for Microsoft 365 and Outlook.com on Windows, published by EmuKey LLC, a limited liability company (&ldquo;we&rdquo;). This policy explains what the app does with your information. In short: your mail stays between your PC and Microsoft, and we don&rsquo;t receive it. The one exception is a feature you can turn on: Claude on the web and phone, where the mail Claude asks for passes through our relay without being stored.</p>
+    <p>InCloseMail is a desktop email client for Microsoft 365, Outlook.com and Gmail on Windows, published by EmuKey LLC, a limited liability company (&ldquo;we&rdquo;). This policy explains what the app does with your information. In short: your mail stays between your PC and Microsoft or Google, and we don&rsquo;t receive it. The one exception is a feature you can turn on for Microsoft accounts: Claude on the web and phone, where the mail Claude asks for passes through our relay without being stored. Gmail never goes through it. How the app handles data from your Google account is described in <a href="#google">Google user data (Gmail)</a>.</p>
 
     <h2>What the app accesses</h2>
-    <p>InCloseMail signs in with your Microsoft account. With the permissions you or your organization grant, it reads and, when you allow changes, changes your email, calendar, contacts and mailbox settings. For a work or school account, it can also read and change shared mailboxes and calendars you have been given access to, and send from shared mailboxes you are allowed to send from. It accesses these only to provide the app&rsquo;s features.</p>
+    <p>InCloseMail signs in with your Microsoft account. With the permissions you or your organization grant, it reads and, when you allow changes, changes your email, calendar, contacts and mailbox settings. For a work or school account, it can also read and change shared mailboxes and calendars you have been given access to, and send from shared mailboxes you are allowed to send from. It accesses these only to provide the app&rsquo;s features. If you add a Gmail account, the app accesses that account as described in <a href="#google">Google user data (Gmail)</a>.</p>
+
+    <h2 id="google">Google user data (Gmail)</h2>
+    <p>You can add a Gmail or Google Workspace account to InCloseMail with <strong>Sign in with Google</strong> or with a Google app password.</p>
+    <h3>What the app accesses</h3>
+    <ul>
+      <li><strong>Your Gmail</strong> (the Google permission &ldquo;Read, compose, send, and permanently delete all your email from Gmail&rdquo;, https://mail.google.com/): your messages, attachments, folders (labels) and their read, flagged and other states. InCloseMail reads them over IMAP from imap.gmail.com and sends your mail over SMTP through smtp.gmail.com. This is the only permission Google offers for IMAP and SMTP access.</li>
+      <li><strong>Your email address</strong> (the Google permission &ldquo;See your primary Google Account email address&rdquo;): to show which account you signed in with and to sign in to Gmail&rsquo;s mail servers.</li>
+    </ul>
+    <p>InCloseMail doesn&rsquo;t ask for your Google Calendar, Contacts, Drive or any other Google data.</p>
+    <h3>How the app uses it</h3>
+    <p>Only to provide the email features you use in the app: show your mail, search it, send, reply and forward, move, delete and archive, mark read or flagged, file it with your rules, notify you of new mail, and show reminders and meeting invitations from your mail. Everything happens on your PC, in the app, at your request or by the rules you set.</p>
+    <h3>Where it&rsquo;s stored</h3>
+    <p>Only on your PC. The app keeps a local copy of your Gmail, so it works quickly and offline, encrypted with Windows data protection for your Windows user. Your Google sign-in (the refresh token from Sign in with Google, or your app password) is stored the same way. Your Gmail is never copied to EmuKey LLC or to any server of ours.</p>
+    <h3>Who it&rsquo;s shared with</h3>
+    <p>Nobody. InCloseMail connects from your PC straight to Google&rsquo;s servers, and your Gmail data never goes through any server of ours. We never receive it, so no one at EmuKey LLC reads it, and we don&rsquo;t sell it, use it for advertising, or use it to develop, improve or train AI or machine-learning models. Gmail never goes through our relay for Claude on the web and phone, and it&rsquo;s never sent to an online AI service. The only times any of it leaves your PC are when you choose so:</p>
+    <ul>
+      <li>When you send, forward or reply to mail, it goes to the people you address, through Gmail.</li>
+      <li>If you turn on <strong>File &rarr; Options &rarr; AI Agents</strong> and also <strong>Let them use my Gmail accounts</strong> (off unless you turn it on), an AI app you run on your PC can read the Gmail you allow there, as described under <a href="#features">AI agents</a>. Summaries and questions about your mail use Gmail only with an AI model running on your own PC.</li>
+      <li>If you also use InCloseMail with a Microsoft account, the list of your Gmail addresses (never your mail or your sign-in) is kept with your settings in your Microsoft mailbox, so InCloseMail on your other PCs can offer to add them. Turn this off by clearing <strong>Offer Gmail accounts added on your other PCs</strong> in <strong>File &rarr; Options &rarr; Extras</strong>.</li>
+      <li>If you make a task or appointment from a Gmail message in a Microsoft account, the text you save goes into that account.</li>
+      <li>If you send us a support request, we receive only what you write and attach.</li>
+    </ul>
+    <h3>Limited Use</h3>
+    <p>InCloseMail&rsquo;s use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <h3>Keeping and deleting it</h3>
+    <p>The local copy stays on your PC until you remove the account. Right-clicking the account in the folder list and choosing <strong>Remove Account</strong> (or <strong>File &rarr; Sign Out</strong> when Gmail is your main account) deletes the local copy of that account&rsquo;s mail and its stored sign-in from your PC. Uninstalling InCloseMail removes the rest. To end InCloseMail&rsquo;s access to your Google account, remove it at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (or delete the app password at <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a>). Your mail itself stays in Gmail; InCloseMail deletes mail there only when you delete it.</p>
 
     <h2>Where your data goes</h2>
-    <p>The app connects directly from your PC to Microsoft&rsquo;s sign-in service and to Microsoft Graph. It does not send your email, calendar, contacts, account details or sign-in information to EmuKey LLC or to any other third party, unless you turn on a feature that does, listed under <a href="#features">Features that use other services</a>. Apart from the anonymous usage statistics below, it has no analytics, telemetry, advertising or crash reporting. Apart from Microsoft&rsquo;s services, the only connections it makes on its own are the update check and the usage statistics below. A few features you choose to use reach other services; they&rsquo;re listed under <a href="#features">Features that use other services</a>.</p>
+    <p>The app connects directly from your PC to Microsoft&rsquo;s sign-in service and to Microsoft Graph, and for a Gmail account to Google&rsquo;s sign-in service and Gmail&rsquo;s mail servers. It does not send your email, calendar, contacts, account details or sign-in information to EmuKey LLC or to any other third party, unless you turn on a feature that does, listed under <a href="#features">Features that use other services</a>. Apart from the anonymous usage statistics below, it has no analytics, telemetry, advertising or crash reporting. Apart from Microsoft&rsquo;s services, the only connections it makes on its own are the update check and the usage statistics below. A few features you choose to use reach other services; they&rsquo;re listed under <a href="#features">Features that use other services</a>.</p>
 
     <h2>Update checks</h2>
     <p>Unless you turn it off in <strong>File &rarr; Options &rarr; General</strong>, each time it starts, InCloseMail asks GitHub (api.github.com) whether a newer version is available. It downloads an update from GitHub (github.com) only when you choose to install it, and installs only one that&rsquo;s signed by EmuKey LLC. GitHub receives your IP address and the app&rsquo;s version number, and handles them under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. <strong>Help &rarr; Check for Updates</strong> asks only when you choose it. While InCloseMail is in beta, it also reads a small public file from GitHub (raw.githubusercontent.com) that says how long the beta runs; GitHub receives your IP address for that too.</p>
@@ -111,13 +137,13 @@
       <li><strong>RSS feeds:</strong> the app downloads the feeds you subscribe to from the sites that publish them, which receive your IP address.</li>
       <li><strong>AI agents:</strong> if you turn on AI agents in <strong>File &rarr; Options &rarr; AI Agents</strong>, an AI app you run on your PC (such as Claude) can read the mailboxes and items you allow there and, as you allow, save drafts and suggest changes. Nothing is sent or changed in your mailbox, apart from those drafts, until you apply it in InCloseMail. What that AI app does with what it reads is covered by its own privacy policy. AI agents are off until you turn them on.</li>
       <li><strong>Claude on the web and phone:</strong> if you turn on <strong>Allow Claude to read my mail</strong> and approve the connection in InCloseMail, Claude (by Anthropic) can read the mail, calendar and contacts you allow. What it asks for goes from your PC through a relay we run on Cloudflare to Anthropic. The relay handles it in memory over encrypted connections; we don&rsquo;t store it, log it or look at it. To run the connection, the relay stores a random ID for your InCloseMail profile, the connected app&rsquo;s name and web address, what it may read, when it was approved and last used, and sign-in keys in hashed form. To block guessing, it keeps a hashed form of your IP address for a short time. Remove the app under <strong>Connected apps</strong> in Options to end its access. What Anthropic does with what Claude reads is covered by its own privacy policy. This is off until you turn it on.</li>
-      <li><strong>Gmail:</strong> if you add a Gmail account, InCloseMail connects from your PC straight to Google&rsquo;s mail servers (imap.gmail.com and smtp.gmail.com) with the app password you make for it. Your Gmail doesn&rsquo;t go through any server of ours. The app password is stored on your PC, encrypted for your Windows user. What Google does with your mail is covered by Google&rsquo;s privacy policy.</li>
+      <li><strong>Gmail:</strong> if you add a Gmail account, InCloseMail connects from your PC straight to Google&rsquo;s sign-in service (accounts.google.com and oauth2.googleapis.com, for Sign in with Google) and mail servers (imap.gmail.com and smtp.gmail.com). Your Gmail doesn&rsquo;t go through any server of ours. See <a href="#google">Google user data (Gmail)</a>. What Google does with your mail is covered by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
       <li><strong>Demo mode:</strong> the sample mailbox&rsquo;s newsletters can show sample pictures from picsum.photos, which receives your IP address. Demo mode uses no account.</li>
     </ul>
 
     <h2>What&rsquo;s stored on your PC</h2>
     <ul>
-      <li><strong>Encrypted</strong> with Windows data protection for your Windows user: your sign-in tokens and the local copy (cache) of your mailbox, including attachments if you choose to keep them on your PC.</li>
+      <li><strong>Encrypted</strong> with Windows data protection for your Windows user: your sign-in tokens (including your Google sign-in or Gmail app password) and the local copy (cache) of your mailbox, including attachments if you choose to keep them on your PC.</li>
       <li><strong>Not encrypted:</strong> your settings (which include email addresses, such as your Safe Senders list), your signatures, the random install ID used for usage statistics, a short sign-in log that records whether sign-in worked (without addresses, names or passwords), the message viewer&rsquo;s working files, and temporary copies of attachments you open (deleted after a day, or when you sign out).</li>
     </ul>
     <p>Signing out removes your sign-in tokens, the mailbox copy and the temporary attachment copies. Uninstalling the app removes the rest of this data for the Windows user who uninstalls it, unless they choose to keep it.</p>
@@ -132,6 +158,7 @@
         <ul>
           <li>Work or school account: <a href="https://myapps.microsoft.com">myapps.microsoft.com</a></li>
           <li>Personal Microsoft account: <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a></li>
+          <li>Google account (Gmail): <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, or delete the app password at <a href="https://myaccount.google.com/apppasswords">myaccount.google.com/apppasswords</a></li>
         </ul>
       </li>
     </ol>
