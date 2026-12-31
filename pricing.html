@@ -175,7 +175,7 @@
       <h3>What if I use a personal account and a work account together?</h3>
       <p>Only the work account needs a license after the beta. Outlook.com, Hotmail, Live and Gmail accounts in the same InCloseMail stay free and keep working, even if the work account becomes read-only.</p>
       <h3>How does InCloseDesk&rsquo;s Desk work? Do we need a server?</h3>
-      <p>No separate server. <a href="https://inclosedesk.com/desk/">The Desk</a> is a page in InCloseDesk, a free Windows app you install on your PC or on another PC in the office. Link InCloseMail to it, and it sorts your mail into drawers. If you don&rsquo;t want it, leave it out or uninstall it: InCloseMail works on its own. Using the rest of InCloseDesk as a wiki for several people has <a href="https://inclosedesk.com/pricing.html">its own plans</a>.</p>
+      <p>No, and the Desk is optional. Don&rsquo;t want it? Don&rsquo;t install it: InCloseMail works fine without it. If you do want it, <a href="https://inclosedesk.com/desk/">the Desk</a> is a page in InCloseDesk, a free Windows app you install on your PC or on another PC in the office. Link InCloseMail to it, and it sorts your mail into drawers. Using the rest of InCloseDesk as a wiki for several people has <a href="https://inclosedesk.com/pricing.html">its own plans</a>.</p>
       <h3>Where is our email stored? Does it go through your servers?</h3>
       <p>Your email stays in your mailbox and on your PC. InCloseMail connects from your PC straight to Microsoft 365, and the copy it keeps on the PC is encrypted. We don&rsquo;t store your mail. InCloseMail has one optional feature that uses a relay of ours: Claude on the web and phone. It&rsquo;s off until you turn it on, and the mail Claude asks for passes through without being stored. See the <a href="privacy.html">privacy policy</a>.</p>
 
@@ -187,7 +187,7 @@
       <h3>Is the installer signed, and how do we deploy it to many PCs?</h3>
       <p>Yes. The installer and the InCloseMail program files are signed by EmuKey LLC through Microsoft&rsquo;s Azure signing service. It&rsquo;s a standard .msi that installs for everyone on the PC and needs administrator rights. Install it silently with <code>msiexec /i InCloseMail.msi /qn</code>, through Intune, Configuration Manager or another deployment tool. Group Policy and Intune templates are on the <a href="features/it.html">page for IT</a>.</p>
       <h3>Does it open network ports or install background services?</h3>
-      <p>InCloseMail installs no Windows service and opens no ports to your network. It adds one scheduled task, InCloseMail Updater, which keeps the app up to date. InCloseDesk is a separate, optional app. It does run as a Windows service, and its setup asks whether only that PC or everyone on your network can open it. You can uninstall it without affecting InCloseMail.</p>
+      <p>InCloseMail installs no Windows service and opens no ports to your network. It adds one scheduled task, InCloseMail Updater, which keeps the app up to date. InCloseDesk is a separate, optional app. It does run as a Windows service, and its setup asks whether only that PC or everyone on your network can open it. If you don&rsquo;t want it, don&rsquo;t install it: InCloseMail works fine without it.</p>
     </section>
   </main>
 
