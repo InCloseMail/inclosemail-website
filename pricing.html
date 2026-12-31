@@ -108,21 +108,23 @@
         <p class="price">Free forever</p>
         <p class="price-note">&nbsp;</p>
         <ul>
-          <li>For Outlook.com, Hotmail, Live and other personal Microsoft accounts</li>
+          <li>For Outlook.com, Hotmail, Live and other personal Microsoft accounts, and for Gmail</li>
           <li>All InCloseMail features</li>
+          <li>InCloseDesk&rsquo;s Desk at no extra cost: your mail sorted into drawers such as Reply to, Waiting on, Bills and Deliveries</li>
         </ul>
         <a class="plan-button" href="download.html">Download InCloseMail</a>
       </div>
       <div class="plan plan-business">
         <h2>Business</h2>
         <p class="price">$3 <span>per user/month</span></p>
-        <p class="price-note"><strong>$36 per user, billed annually</strong>, after beta</p>
+        <p class="price-note"><strong>$36 per user, billed annually</strong>, after beta. No minimum number of users.</p>
         <ul>
           <li>All InCloseMail features with Microsoft 365 work accounts</li>
           <li>Free during the beta: work accounts included</li>
+          <li>InCloseDesk&rsquo;s Desk included for every user, running on your own PC</li>
         </ul>
         <a class="plan-button" href="download.html">Download the free beta</a>
-        <p class="plan-total">10 users = $360/year</p>
+        <p class="plan-total">Example: 10 users = $360/year</p>
       </div>
     </section>
 
@@ -152,16 +154,40 @@
         </tbody>
       </table>
       </div>
+      <p>Business Standard is the better choice if your team needs desktop Word, Excel and PowerPoint. If email is what&rsquo;s missing, here&rsquo;s what InCloseMail adds to E1:</p>
+      <ul>
+        <li><strong>The classic layout in a Windows app.</strong> The ribbon, menus and shortcuts your team knows from classic Outlook, and .pst archives you can open, search and export.</li>
+        <li><strong>Mail you can still use in an outage.</strong> Mail already on your PC stays readable. Changes and outgoing mail wait there and go through when Microsoft 365 answers again.</li>
+        <li><strong>A desk for the morning sort.</strong> InCloseDesk&rsquo;s Desk puts replies, bills and deliveries on one page. It works without AI. If you want AI, use a model on your own PC, Claude Code, Codex or your own key.</li>
+      </ul>
 
       <h2>Questions before you roll it out</h2>
       <h3>Do we have to switch Microsoft 365 plans or migrate our email?</h3>
       <p>No. InCloseMail signs in to your existing Microsoft 365 work accounts. Your mail, calendars and contacts stay where they are.</p>
+      <h3>Is there a minimum number of users?</h3>
+      <p>No. Buy one license or as many as you need. After the beta, each is $36 a year, billed annually.</p>
       <h3>How many licenses do we need if several people use the same shared mailbox?</h3>
       <p>One for each person who uses InCloseMail. The shared mailboxes they already have access to are included.</p>
       <h3>Can I use one license on my desktop and laptop?</h3>
       <p>Yes. A license covers one person on up to three Windows PCs.</p>
       <h3>When does the trial start, and what happens when it ends?</h3>
       <p>During the beta, work accounts are free and there&rsquo;s no trial to start. After beta, the 30-day trial starts when you connect your first work account. When it ends without a license, work accounts become read-only until you buy one: no new mail arrives and nothing is sent or changed. The mail already on your PC stays readable, so you and your AI agents can still read, search, print and export it. Personal accounts stay free either way.</p>
+      <h3>What if I use a personal account and a work account together?</h3>
+      <p>Only the work account needs a license after the beta. Outlook.com, Hotmail, Live and Gmail accounts in the same InCloseMail stay free and keep working, even if the work account becomes read-only.</p>
+      <h3>How does InCloseDesk&rsquo;s Desk work? Do we need a server?</h3>
+      <p>No separate server. <a href="https://inclosedesk.com/desk/">The Desk</a> is a page in InCloseDesk, a free Windows app you install on your PC or on another PC in the office. Link InCloseMail to it, and it sorts your mail into drawers. If you don&rsquo;t want it, leave it out or uninstall it: InCloseMail works on its own. Using the rest of InCloseDesk as a wiki for several people has <a href="https://inclosedesk.com/pricing.html">its own plans</a>.</p>
+      <h3>Where is our email stored? Does it go through your servers?</h3>
+      <p>Your email stays in your mailbox and on your PC. InCloseMail connects from your PC straight to Microsoft 365, and the copy it keeps on the PC is encrypted. We don&rsquo;t store your mail. InCloseMail has one optional feature that uses a relay of ours: Claude on the web and phone. It&rsquo;s off until you turn it on, and the mail Claude asks for passes through without being stored. See the <a href="privacy.html">privacy policy</a>.</p>
+
+      <h2 id="it-security">For IT and security</h2>
+      <h3>How does it sign in to Microsoft 365? Does it support MFA and Conditional Access?</h3>
+      <p>InCloseMail uses Microsoft Entra ID sign-in (OAuth 2.0), in Microsoft&rsquo;s own sign-in window or your browser. Multi-factor authentication, passkeys and your Conditional Access policies apply there as they do for other apps. InCloseMail never sees your password.</p>
+      <h3>What permissions does it ask for, and can an admin approve it once for everyone?</h3>
+      <p>It asks to read and send mail and to use the calendars, contacts and shared mailboxes each person can already open. It never gets more access than the person signed in. A few features, such as Browse Groups, ask separately when someone first uses them. Each person can see what was granted in File &rarr; Info &rarr; Permissions. An administrator can approve InCloseMail once for the whole organization: see <a href="help/admin-consent.html">admin approval</a> for the full list and the button.</p>
+      <h3>Is the installer signed, and how do we deploy it to many PCs?</h3>
+      <p>Yes. The installer and the InCloseMail program files are signed by EmuKey LLC through Microsoft&rsquo;s Azure signing service. It&rsquo;s a standard .msi that installs for everyone on the PC and needs administrator rights. Install it silently with <code>msiexec /i InCloseMail.msi /qn</code>, through Intune, Configuration Manager or another deployment tool. Group Policy and Intune templates are on the <a href="features/it.html">page for IT</a>.</p>
+      <h3>Does it open network ports or install background services?</h3>
+      <p>InCloseMail installs no Windows service and opens no ports to your network. It adds one scheduled task, InCloseMail Updater, which keeps the app up to date. InCloseDesk is a separate, optional app. It does run as a Windows service, and its setup asks whether only that PC or everyone on your network can open it. You can uninstall it without affecting InCloseMail.</p>
     </section>
   </main>
 
