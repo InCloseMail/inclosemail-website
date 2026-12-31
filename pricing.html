@@ -72,7 +72,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
   <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png?v=6">
   <link rel="apple-touch-icon" href="logo.png?v=5">
-  <link rel="stylesheet" href="style.css?v=20261217b">
+  <link rel="stylesheet" href="style.css?v=20261231">
   <script>
     try {
       var saved = localStorage.getItem('theme');
@@ -142,7 +142,8 @@
     </figure>
 
     <section class="doc">
-      <h2>If you&rsquo;re on Microsoft 365 E1</h2>
+      <details class="fold" id="e1">
+        <summary><h2>If you&rsquo;re on Microsoft 365 E1</h2><span class="fold-hint">What three options cost for 10 users, and what InCloseMail adds</span></summary>
       <p>A U.S. example for 10 users, based on E1 at $10/user/month and Business Standard with Teams at $14/user/month (<a href="https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products">Microsoft&rsquo;s pricing</a>, as of November 2026).</p>
       <div class="table-scroll">
       <table class="compare">
@@ -161,7 +162,10 @@
         <li><strong>A desk for the morning sort.</strong> InCloseDesk&rsquo;s Desk puts replies, bills and deliveries on one page. It works without AI. If you want AI, use a model on your own PC, Claude Code, Codex or your own key.</li>
       </ul>
 
-      <h2>Questions before you roll it out</h2>
+      </details>
+
+      <details class="fold" id="questions">
+        <summary><h2>Questions before you roll it out</h2><span class="fold-hint">Licenses, the trial, shared mailboxes, the Desk and where your email is stored</span></summary>
       <h3>Do we have to switch Microsoft 365 plans or migrate our email?</h3>
       <p>No. InCloseMail signs in to your existing Microsoft 365 work accounts. Your mail, calendars and contacts stay where they are.</p>
       <h3>Is there a minimum number of users?</h3>
@@ -179,7 +183,10 @@
       <h3>Where is our email stored? Does it go through your servers?</h3>
       <p>Your email stays in your mailbox and on your PC. InCloseMail connects from your PC straight to Microsoft 365, and the copy it keeps on the PC is encrypted. We don&rsquo;t store your mail. InCloseMail has one optional feature that uses a relay of ours: Claude on the web and phone. It&rsquo;s off until you turn it on, and the mail Claude asks for passes through without being stored. See the <a href="privacy.html">privacy policy</a>.</p>
 
-      <h2 id="it-security">For IT and security</h2>
+      </details>
+
+      <details class="fold" id="it-security">
+        <summary><h2>For IT and security</h2><span class="fold-hint">Sign-in, permissions, deployment, network ports and services</span></summary>
       <h3>How does it sign in to Microsoft 365? Does it support MFA and Conditional Access?</h3>
       <p>InCloseMail uses Microsoft Entra ID sign-in (OAuth 2.0), in Microsoft&rsquo;s own sign-in window or your browser. Multi-factor authentication, passkeys and your Conditional Access policies apply there as they do for other apps. InCloseMail never sees your password.</p>
       <h3>What permissions does it ask for, and can an admin approve it once for everyone?</h3>
@@ -188,6 +195,7 @@
       <p>Yes. The installer and the InCloseMail program files are signed by EmuKey LLC through Microsoft&rsquo;s Azure signing service. It&rsquo;s a standard .msi that installs for everyone on the PC and needs administrator rights. Install it silently with <code>msiexec /i InCloseMail.msi /qn</code>, through Intune, Configuration Manager or another deployment tool. Group Policy and Intune templates are on the <a href="features/it.html">page for IT</a>.</p>
       <h3>Does it open network ports or install background services?</h3>
       <p>InCloseMail installs no Windows service and opens no ports to your network. It adds one scheduled task, InCloseMail Updater, which keeps the app up to date. InCloseDesk is a separate, optional app. It does run as a Windows service, and its setup asks whether only that PC or everyone on your network can open it. If you don&rsquo;t want it, don&rsquo;t install it: InCloseMail works fine without it.</p>
+      </details>
     </section>
   </main>
 
@@ -208,6 +216,16 @@
   </footer>
 
   <script src="theme.js"></script>
+  <script>
+    // A link straight to a collapsed section (pricing.html#it-security) opens it.
+    function openLinkedSection() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      var fold = target && target.closest('details');
+      if (fold) { fold.open = true; target.scrollIntoView(); }
+    }
+    openLinkedSection();
+    window.addEventListener('hashchange', openLinkedSection);
+  </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d56dfa70abff4da1890ede9aaacb350c"}'></script>
 </body>
 </html>

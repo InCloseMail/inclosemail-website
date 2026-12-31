@@ -280,6 +280,27 @@ a.brand { color: inherit; text-decoration: none; }
 .doc { max-width: 760px; }
 
 .doc h2 { margin-top: 32px; }
+
+/* Collapsed sections (the pricing page): the heading is the button, with a line saying what's inside. */
+.fold { border-top: 1px solid var(--border); padding: 4px 0; }
+.fold:last-of-type { border-bottom: 1px solid var(--border); }
+.fold summary { position: relative; padding: 14px 40px 14px 0; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 24px;
+  width: 9px;
+  height: 9px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.fold[open] summary::after { top: 29px; transform: rotate(-135deg); }
+.fold summary h2 { margin: 0; }
+.fold summary:hover h2 { text-decoration: underline; }
+.fold-hint { display: block; margin-top: 4px; color: var(--muted); }
 /* What's New: one section per build under each day's heading. */
 .doc .release { margin-top: 18px; padding-top: 2px; }
 .doc .release h3 { margin-bottom: 4px; }
